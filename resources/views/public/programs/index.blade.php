@@ -53,7 +53,7 @@
                                 @else
                                     <div class="flex h-full w-full items-center justify-center bg-sand/60 p-4 text-center">
                                         <span class="rounded-[4px] border border-navy/20 bg-white px-3 py-1 text-xs font-bold text-navy">
-                                            {{ $program->status->label() }}
+                                            {{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}
                                         </span>
                                     </div>
                                 @endif
@@ -61,7 +61,7 @@
 
                             <div class="p-5 space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                                    <span class="rounded-[4px] bg-sand px-2.5 py-0.5 font-semibold text-navy">{{ $program->status->label() }}</span>
+                                    <span class="rounded-[4px] bg-sand px-2.5 py-0.5 font-semibold text-navy">{{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}</span>
                                     @if ($program->starts_on)
                                         <span class="text-muted">
                                             {{ $program->starts_on->format('M Y') }} &ndash; {{ $program->ends_on ? $program->ends_on->format('M Y') : 'Berjalan' }}

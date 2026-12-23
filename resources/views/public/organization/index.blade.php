@@ -37,13 +37,17 @@
             <div class="flex flex-wrap items-center justify-between gap-4 border border-line bg-sand/50 px-5 py-3.5 rounded-[4px] text-sm text-ink">
                 <p>
                     Periode: <strong class="text-navy">{{ $activePeriod->name }}</strong>
-                    ({{ $activePeriod->starts_on->format('d M Y') }}
-                    &ndash;
-                    {{ $activePeriod->ends_on ? $activePeriod->ends_on->format('d M Y') : 'Sekarang' }})
+                    @if ($activePeriod->starts_on)
+                        ({{ $activePeriod->starts_on->format('d M Y') }}
+                        &ndash;
+                        {{ $activePeriod->ends_on ? $activePeriod->ends_on->format('d M Y') : 'Sekarang' }})
+                    @endif
                 </p>
-                <p class="text-xs text-muted">
-                    Pembaruan terakhir: {{ $activePeriod->updated_at?->setTimezone($tz)->format('d M Y') }}
-                </p>
+                @if ($activePeriod->updated_at)
+                    <p class="text-xs text-muted">
+                        Pembaruan terakhir: {{ $activePeriod->updated_at->setTimezone($tz)->format('d M Y') }}
+                    </p>
+                @endif
             </div>
 
             <section aria-labelledby="heading-bagan" class="space-y-4">

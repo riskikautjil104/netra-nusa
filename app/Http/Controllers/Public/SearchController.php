@@ -37,15 +37,13 @@ class SearchController extends Controller
                 ->limit(15)
                 ->get();
 
-            $programs = Program::query()
-                ->visible()
-                ->where(function ($q) use ($pattern): void {
-                    $q->where('title', 'like', $pattern)
-                        ->orWhere('summary', 'like', $pattern);
-                })
-                ->latest('starts_on')
-                ->limit(10)
-                ->get();
+            $programs = Program::publicPrograms()
+                ->filter(fn (Program $program): bool => str_contains(
+                    mb_strtolower($program->title.' '.$program->summary),
+                    mb_strtolower($queryText)
+                ))
+                ->take(10)
+                ->values();
 
             $infographics = Infographic::query()
                 ->visible()

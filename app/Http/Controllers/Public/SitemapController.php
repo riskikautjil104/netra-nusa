@@ -31,7 +31,7 @@ class SitemapController extends Controller
             $urls[] = ['loc' => route('about.show', $section->slug), 'lastmod' => $section->updated_at?->toAtomString()];
         }
 
-        foreach (Program::query()->visible()->get() as $program) {
+        foreach (Program::publicPrograms() as $program) {
             $urls[] = ['loc' => route('programs.show', $program->slug), 'lastmod' => $program->updated_at?->toAtomString()];
         }
 

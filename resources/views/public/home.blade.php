@@ -119,7 +119,7 @@
                                         @endif
                                         <div class="min-w-0 space-y-1">
                                             <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-                                                <span class="font-semibold text-navy">{{ $program->status->label() }}</span>
+                                                <span class="font-semibold text-navy">{{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}</span>
                                                 @if ($program->location)
                                                     <span>&middot;</span>
                                                     <span>{{ $program->location }}</span>

@@ -15,19 +15,7 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $currentPeriod = OrganizationPeriod::query()
-            ->published()
-            ->orderByDesc('is_current')
-            ->orderByDesc('starts_on')
-            ->first();
-
-        $teamMembers = $currentPeriod
-            ? $currentPeriod->memberships()
-                ->with(['unit', 'position', 'person.photo'])
-                ->whereHas('person', fn ($q) => $q->where('is_active', true))
-                ->orderBy('sort_order')
-                ->get()
-            : collect();
+        $organization = OrganizationPeriod::publicData();
 
         return view('public.home', [
             'recentPosts' => Post::query()
@@ -36,12 +24,7 @@ class HomeController extends Controller
                 ->latest('published_at')
                 ->limit(3)
                 ->get(),
-            'programs' => Program::query()
-                ->visible()
-                ->with('featuredMedia')
-                ->latest('starts_on')
-                ->limit(3)
-                ->get(),
+            'programs' => Program::publicPrograms()->take(3),
             'infographics' => Infographic::query()
                 ->visible()
                 ->with('media')
@@ -62,8 +45,8 @@ class HomeController extends Controller
                 ->orderBy('name')
                 ->limit(3)
                 ->get(),
-            'currentPeriod' => $currentPeriod,
-            'teamMembers' => $teamMembers,
+            'currentPeriod' => $organization['activePeriod'],
+            'teamMembers' => $organization['memberships'],
         ]);
     }
 }

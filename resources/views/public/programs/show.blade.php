@@ -8,7 +8,7 @@
     <article class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         <header class="max-w-[70ch] space-y-4 border-b border-line pb-6">
             <div class="flex flex-wrap items-center gap-3 text-sm text-muted">
-                <span class="font-semibold text-navy">{{ $program->status->label() }}</span>
+                <span class="font-semibold text-navy">{{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}</span>
                 @if ($program->location)
                     <span>&middot;</span>
                     <span>{{ $program->location }}</span>
