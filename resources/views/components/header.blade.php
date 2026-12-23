@@ -109,6 +109,13 @@
             >
                 Berita
             </a>
+            <a
+                href="{{ route('gallery.index') }}"
+                data-active="{{ request()->routeIs('gallery.*') ? 'true' : 'false' }}"
+                class="nav-underline rounded-[4px] px-3 py-2 transition-colors {{ request()->routeIs('gallery.*') ? 'bg-sand text-navy' : 'text-ink hover:bg-paper hover:text-teal' }}"
+            >
+                Galeri
+            </a>
         </nav>
 
         {{-- Desktop Actions --}}
@@ -171,6 +178,7 @@
                 <a href="{{ route('infographics.index') }}" class="block rounded-[4px] px-3 py-2 text-navy hover:bg-paper">Infografis</a>
                 <a href="{{ route('publications.index') }}" class="block rounded-[4px] px-3 py-2 text-navy hover:bg-paper">Publikasi</a>
                 <a href="{{ route('posts.index') }}" class="block rounded-[4px] px-3 py-2 text-navy hover:bg-paper">Berita</a>
+                <a href="{{ route('gallery.index') }}" class="block rounded-[4px] px-3 py-2 text-navy hover:bg-paper">Galeri</a>
                 <a href="{{ route('search') }}" class="block rounded-[4px] px-3 py-2 text-navy hover:bg-paper">Cari Konten</a>
                 <a href="{{ route('contact.create') }}" class="block rounded-[4px] bg-teal px-3 py-2 text-center text-white hover:bg-navy">Kontak</a>
 

@@ -42,6 +42,7 @@
                                 <th class="px-5 py-3">Tipe &amp; Ukuran</th>
                                 <th class="px-5 py-3">Kredit</th>
                                 <th class="px-5 py-3">Status Izin</th>
+                                <th class="px-5 py-3">Tampilan</th>
                                 <th class="px-5 py-3">Pengunggah</th>
                                 <th class="px-5 py-3 text-right">Aksi</th>
                             </tr>
@@ -74,6 +75,7 @@
                                     </td>
                                     <td class="px-5 py-3 text-ink">{{ $asset->credit }}</td>
                                     <td class="whitespace-nowrap px-5 py-3 text-navy font-medium">{{ $asset->consent_status->label() }}</td>
+                                    <td class="whitespace-nowrap px-5 py-3 text-muted">{{ $asset->is_published ? 'Galeri publik' : 'Draf privat' }}</td>
                                     <td class="px-5 py-3 text-muted">{{ $asset->uploader?->name ?? '-' }}</td>
                                     <td class="whitespace-nowrap px-5 py-3 text-right space-x-3">
                                         <a href="{{ route('admin.media.file', $asset) }}" target="_blank" rel="noopener" class="font-semibold text-teal hover:underline">Lihat</a>

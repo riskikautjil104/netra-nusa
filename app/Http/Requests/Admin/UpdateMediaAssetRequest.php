@@ -29,6 +29,7 @@ class UpdateMediaAssetRequest extends FormRequest
             'source' => ['nullable', 'string', 'max:255'],
             'license' => ['nullable', 'string', 'max:100'],
             'consent_status' => ['required', 'string', Rule::enum(MediaConsentStatus::class)],
+            'is_published' => ['nullable', 'boolean'],
         ];
     }
 }

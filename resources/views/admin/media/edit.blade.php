@@ -53,6 +53,26 @@
             <x-form-field name="source" label="Sumber" :value="$mediaAsset->source" />
             <x-form-field name="license" label="Lisensi" :value="$mediaAsset->license" />
 
+            <div class="rounded-[4px] border border-line bg-paper/60 p-4">
+                <input type="hidden" name="is_published" value="0">
+                <label class="flex items-start gap-3 text-sm text-ink">
+                    <input
+                        type="checkbox"
+                        name="is_published"
+                        value="1"
+                        @checked(old('is_published', $mediaAsset->is_published))
+                        class="mt-0.5 rounded border-line text-teal focus:ring-teal"
+                    >
+                    <span>
+                        <span class="block font-semibold text-navy">Tampilkan di Galeri</span>
+                        <span class="mt-1 block text-xs leading-relaxed text-muted">Foto hanya tampil jika status izinnya Disetujui atau Tidak Memerlukan Izin.</span>
+                    </span>
+                </label>
+                @error('is_published')
+                    <p class="mt-2 text-sm text-red-700" role="alert">{{ $message }}</p>
+                @enderror
+            </div>
+
             <div class="flex items-center justify-between pt-2">
                 <div class="flex items-center gap-4">
                     <x-button type="submit">Simpan Perubahan</x-button>

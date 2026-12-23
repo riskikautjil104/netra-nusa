@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['alt_text', 'caption', 'credit', 'source', 'license', 'consent_status'])]
+#[Fillable(['alt_text', 'caption', 'credit', 'source', 'license', 'consent_status', 'is_published'])]
 class MediaAsset extends Model
 {
     use HasFactory, SoftDeletes;

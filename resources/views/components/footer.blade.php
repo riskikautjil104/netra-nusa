@@ -54,6 +54,7 @@
                     <a href="{{ route('infographics.index') }}" class="text-white/85 hover:text-white hover:underline">Infografis</a>
                     <a href="{{ route('publications.index') }}" class="text-white/85 hover:text-white hover:underline">Publikasi</a>
                     <a href="{{ route('posts.index') }}" class="text-white/85 hover:text-white hover:underline">Berita</a>
+                    <a href="{{ route('gallery.index') }}" class="text-white/85 hover:text-white hover:underline">Galeri</a>
                     <a href="{{ route('search') }}" class="text-white/85 hover:text-white hover:underline">Pencarian</a>
                     <a href="{{ route('privacy') }}" class="text-white/85 hover:text-white hover:underline">Kebijakan Privasi</a>
                     @foreach ($publishedPages as $staticPage)
@@ -63,12 +64,8 @@
             </div>
         </div>
 
-        <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/75">
+        <div class="mt-10 border-t border-white/15 pt-6 text-xs text-white/75">
             <p>&copy; {{ date('Y') }} {{ $siteName }} ({{ $siteLongName }}). Hak cipta dilindungi.</p>
-            <div class="flex items-center gap-5">
-                <a href="{{ route('sitemap') }}" class="hover:text-white hover:underline">Sitemap</a>
-                <a href="{{ route('login') }}" class="font-semibold text-sand hover:text-white hover:underline">Masuk Pengelola</a>
-            </div>
         </div>
     </div>
 </footer>

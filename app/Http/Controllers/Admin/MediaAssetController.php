@@ -78,7 +78,7 @@ class MediaAssetController extends Controller
 
         return redirect()
             ->route('admin.media.edit', $media)
-            ->with('status', 'Metadata media berhasil diperbarui.');
+            ->with('status', 'Metadata media dan visibilitas galeri berhasil diperbarui.');
     }
 
     public function file(MediaAsset $media): StreamedResponse

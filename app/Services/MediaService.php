@@ -51,7 +51,7 @@ class MediaService
     public function __construct(private readonly AuditLogger $auditLogger) {}
 
     /**
-     * @param  array{alt_text: string, caption?: ?string, credit: string, source?: ?string, license?: ?string, consent_status: string}  $metadata
+     * @param  array{alt_text: string, caption?: ?string, credit: string, source?: ?string, license?: ?string, consent_status: string, is_published?: bool|int|string|null}  $metadata
      */
     public function store(UploadedFile $file, array $metadata, User $uploader): MediaAsset
     {
@@ -153,7 +153,7 @@ class MediaService
     }
 
     /**
-     * @param  array{alt_text: string, caption?: ?string, credit: string, source?: ?string, license?: ?string, consent_status: string}  $metadata
+     * @param  array{alt_text: string, caption?: ?string, credit: string, source?: ?string, license?: ?string, consent_status: string, is_published?: bool|int|string|null}  $metadata
      */
     public function updateMetadata(MediaAsset $mediaAsset, array $metadata, User $actor): MediaAsset
     {
@@ -164,11 +164,15 @@ class MediaService
             'source' => $metadata['source'] ?? null,
             'license' => $metadata['license'] ?? null,
             'consent_status' => MediaConsentStatus::from($metadata['consent_status']),
+            'is_published' => array_key_exists('is_published', $metadata)
+                ? (bool) $metadata['is_published']
+                : $mediaAsset->is_published,
         ]);
         $mediaAsset->save();
 
         $this->auditLogger->log('media.updated', $actor, $mediaAsset, [
             'consent_status' => $mediaAsset->consent_status->value,
+            'is_published' => $mediaAsset->is_published,
         ]);
 
         return $mediaAsset;

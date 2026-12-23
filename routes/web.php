@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Public\AboutController as PublicAboutController;
 use App\Http\Controllers\Public\ContactController as PublicContactController;
+use App\Http\Controllers\Public\GalleryController as PublicGalleryController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InfographicController as PublicInfographicController;
 use App\Http\Controllers\Public\MediaController as PublicMediaController;
@@ -31,6 +32,7 @@ Route::get('/publikasi/{slug}', [PublicPublicationController::class, 'show'])->n
 Route::get('/publikasi/{slug}/unduh', [PublicPublicationController::class, 'download'])->name('publications.download');
 Route::get('/berita', [PublicPostController::class, 'index'])->name('posts.index');
 Route::get('/berita/{slug}', [PublicPostController::class, 'show'])->name('posts.show');
+Route::get('/galeri', [PublicGalleryController::class, 'index'])->name('gallery.index');
 Route::get('/halaman/{slug}', [PublicPageController::class, 'show'])->name('pages.show');
 Route::get('/media/{media:uuid}', [PublicMediaController::class, 'show'])->name('media.show');
 Route::get('/kontak', [PublicContactController::class, 'create'])->name('contact.create');
