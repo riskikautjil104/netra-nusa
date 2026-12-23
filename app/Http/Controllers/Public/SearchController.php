@@ -67,11 +67,15 @@ class SearchController extends Controller
                 ->limit(10)
                 ->get();
 
-            $aboutSections = AboutSection::query()
-                ->published()
-                ->where('title', 'like', $pattern)
-                ->limit(10)
-                ->get();
+            $normalizedQuery = mb_strtolower($queryText);
+
+            $aboutSections = AboutSection::publicSections()
+                ->filter(fn (AboutSection $section): bool => str_contains(
+                    mb_strtolower(strip_tags($section->title.' '.$section->body)),
+                    $normalizedQuery
+                ))
+                ->take(10)
+                ->values();
         }
 
         $totalResults = $posts->count()

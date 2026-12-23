@@ -12,10 +12,8 @@ class AboutController extends Controller
 {
     public function show(string $slug): View|RedirectResponse
     {
-        $section = AboutSection::query()
-            ->published()
-            ->where('slug', $slug)
-            ->first();
+        $allSections = AboutSection::publicSections();
+        $section = $allSections->firstWhere('slug', $slug);
 
         if (! $section) {
             $redirect = Redirect::query()->where('from_path', "/tentang/{$slug}")->first();
@@ -25,8 +23,6 @@ class AboutController extends Controller
 
             abort(404);
         }
-
-        $allSections = AboutSection::query()->published()->get();
 
         return view('public.about.show', [
             'section' => $section,

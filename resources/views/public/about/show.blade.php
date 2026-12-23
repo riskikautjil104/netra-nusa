@@ -20,7 +20,7 @@
                     @foreach ($allSections as $item)
                         <a
                             href="{{ route('about.show', $item->slug) }}"
-                            class="block rounded-[4px] px-3 py-2 font-semibold transition-colors {{ $item->id === $section->id ? 'bg-navy text-white' : 'text-navy hover:bg-paper hover:text-teal' }}"
+                            class="block rounded-[4px] px-3 py-2 font-semibold transition-colors {{ $item->slug === $section->slug ? 'bg-navy text-white' : 'text-navy hover:bg-paper hover:text-teal' }}"
                         >
                             {{ $item->title }}
                         </a>

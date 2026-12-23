@@ -1,8 +1,6 @@
 @php
     $siteName = \App\Models\Setting::getValue('site_name', 'NETRA NUSA');
-    $aboutSections = \Illuminate\Support\Facades\Schema::hasTable('about_sections')
-        ? \App\Models\AboutSection::query()->published()->get()
-        : collect();
+    $aboutSections = \App\Models\AboutSection::publicSections();
     $publishedPages = \Illuminate\Support\Facades\Schema::hasTable('pages')
         ? \App\Models\Page::query()->visible()->orderBy('title')->get()
         : collect();

@@ -27,7 +27,7 @@ class SitemapController extends Controller
             ['loc' => route('privacy'), 'lastmod' => null],
         ];
 
-        foreach (AboutSection::query()->published()->get() as $section) {
+        foreach (AboutSection::publicSections() as $section) {
             $urls[] = ['loc' => route('about.show', $section->slug), 'lastmod' => $section->updated_at?->toAtomString()];
         }
 
