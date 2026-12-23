@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\AboutSection;
 use App\Models\Infographic;
 use App\Models\OrganizationPeriod;
 use App\Models\Partner;
@@ -16,8 +17,11 @@ class HomeController extends Controller
     public function index(): View
     {
         $organization = OrganizationPeriod::publicData();
+        $aboutSections = AboutSection::publicSections()->keyBy('slug');
 
         return view('public.home', [
+            'aboutHistory' => $aboutSections->get('sejarah'),
+            'aboutVisionMission' => $aboutSections->get('visi-misi'),
             'recentPosts' => Post::query()
                 ->visible()
                 ->with(['category', 'featuredMedia'])

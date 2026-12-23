@@ -35,7 +35,50 @@
         </div>
     </section>
 
-    {{-- 2. Ringkasan Berita & Program (Latar: Putih Bersih) --}}
+    {{-- 2. Ringkasan Tentang Lembaga --}}
+    @if ($aboutHistory || $aboutVisionMission)
+        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-paper py-12">
+            <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
+                <div class="grid gap-8 md:grid-cols-12 md:items-start">
+                    <div class="md:col-span-4 space-y-4">
+                        <p class="text-xs font-bold uppercase tracking-wider text-teal">Tentang Kami</p>
+                        <h2 class="text-2xl font-bold leading-tight text-navy sm:text-3xl">Mengenal NETRA NUSA</h2>
+                        <p class="text-base leading-relaxed text-muted">
+                            Sejarah singkat, visi, dan misi lembaga sebagai dasar kerja konservasi laut dan pemberdayaan masyarakat nelayan di Maluku Utara.
+                        </p>
+                    </div>
+
+                    <div class="grid gap-6 border-l-0 border-line md:col-span-8 md:grid-cols-2 md:border-l md:pl-8">
+                        @if ($aboutHistory)
+                            <article class="space-y-3">
+                                <h3 class="text-xl font-bold text-navy">Sejarah</h3>
+                                <p class="text-base leading-relaxed text-ink">
+                                    {{ \Illuminate\Support\Str::limit(strip_tags($aboutHistory->body), 300) }}
+                                </p>
+                                <a href="{{ route('about.show', $aboutHistory->slug) }}" class="text-sm font-semibold text-teal hover:underline">
+                                    Baca sejarah &rarr;
+                                </a>
+                            </article>
+                        @endif
+
+                        @if ($aboutVisionMission)
+                            <article class="space-y-3">
+                                <h3 class="text-xl font-bold text-navy">Visi, Misi, dan Nilai</h3>
+                                <p class="text-base leading-relaxed text-ink">
+                                    {{ \Illuminate\Support\Str::limit(strip_tags($aboutVisionMission->body), 300) }}
+                                </p>
+                                <a href="{{ route('about.show', $aboutVisionMission->slug) }}" class="text-sm font-semibold text-teal hover:underline">
+                                    Lihat visi dan misi &rarr;
+                                </a>
+                            </article>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- 3. Ringkasan Berita & Program (Latar: Putih Bersih) --}}
     @if ($recentPosts->isNotEmpty() || $programs->isNotEmpty())
         <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-white py-12">
             <div class="mx-auto max-w-[1180px] px-4 sm:px-6">

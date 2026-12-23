@@ -16,7 +16,9 @@ class DefaultAboutContentTest extends TestCase
             ->assertOk()
             ->assertSee('Profil Lembaga')
             ->assertSee('/tentang/profil-lembaga')
-            ->assertSee('Sejarah');
+            ->assertSee('Sejarah')
+            ->assertSee('Inisiatif tersebut')
+            ->assertSee('Terwujudnya ekosistem perairan');
 
         $this->get('/tentang/profil-lembaga')
             ->assertOk()
