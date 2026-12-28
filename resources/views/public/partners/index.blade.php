@@ -1,8 +1,9 @@
 <x-layouts.public title="Mitra Lembaga">
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-8">
-        <div class="border-b border-line pb-6">
-            <h1 class="text-3xl font-bold text-navy">Mitra Kerja Sama</h1>
-            <p class="mt-2 max-w-[65ch] text-base text-muted">
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-8">
+        <div data-scroll-reveal class="public-page-heading border-b border-line pb-6">
+            <p class="public-page-kicker">Jaringan Kerja</p>
+            <h1 class="public-page-title">Mitra Kerja Sama</h1>
+            <p class="public-page-description">
                 Lembaga, komunitas pesisir, dan institusi yang telah menyetujui pencantuman kerja sama bersama kami.
             </p>
         </div>
@@ -12,7 +13,7 @@
         @else
             <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($partners as $partner)
-                    <article class="card-hover border border-line bg-white p-5 rounded-[4px] flex flex-col justify-between gap-4">
+                    <article data-scroll-reveal class="public-card card-hover flex flex-col justify-between gap-4 p-5">
                         <div class="space-y-3">
                             @if ($partner->hasPublicLogo())
                                 <div class="h-16 flex items-center">

@@ -58,8 +58,7 @@ function initScrollReveal() {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('is-visible');
-                } else {
-                    entry.target.classList.remove('is-visible');
+                    observer.unobserve(entry.target);
                 }
             });
         },
@@ -75,13 +74,182 @@ function initScrollReveal() {
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         initScrollReveal();
+        initScrollMotion();
+        initGalleryModal();
         initTeamCarousel();
         initCopyLinks();
+        initToasts();
+        initAdminModal();
     });
 } else {
     initScrollReveal();
+    initScrollMotion();
+    initGalleryModal();
     initTeamCarousel();
     initCopyLinks();
+    initToasts();
+    initAdminModal();
+}
+
+function initScrollMotion() {
+    const progress = document.querySelector('[data-scroll-progress]');
+    const backToTop = document.querySelector('[data-back-to-top]');
+
+    if (!progress && !backToTop) {
+        return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let framePending = false;
+
+    const update = () => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollProgress = scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0;
+
+        if (progress) {
+            progress.querySelector('.public-scroll-progress__bar')?.style.setProperty('transform', `scaleX(${scrollProgress})`);
+        }
+
+        if (backToTop) {
+            const shouldShow = window.scrollY > 520;
+            backToTop.hidden = !shouldShow;
+            backToTop.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+        }
+
+        framePending = false;
+    };
+
+    const onScroll = () => {
+        if (!framePending) {
+            framePending = true;
+            window.requestAnimationFrame(update);
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    backToTop?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+
+    update();
+}
+
+function initGalleryModal() {
+    const modal = document.querySelector('[data-gallery-modal]');
+    if (!modal) {
+        return;
+    }
+
+    const image = modal.querySelector('[data-gallery-image]');
+    const caption = modal.querySelector('[data-gallery-caption]');
+    const credit = modal.querySelector('[data-gallery-credit]');
+    const closeButton = modal.querySelector('[data-gallery-close]');
+    const backdrop = modal.querySelector('[data-gallery-backdrop]');
+    let lastTrigger = null;
+
+    const close = () => {
+        modal.hidden = true;
+        document.body.classList.remove('gallery-modal-open');
+        image?.removeAttribute('src');
+
+        if (lastTrigger) {
+            lastTrigger.focus();
+        }
+    };
+
+    const open = (trigger) => {
+        lastTrigger = trigger;
+        if (image) {
+            image.src = trigger.dataset.gallerySrc || '';
+            image.alt = trigger.dataset.galleryAlt || '';
+        }
+
+        if (caption) {
+            caption.textContent = trigger.dataset.galleryCaption || '';
+            caption.hidden = !caption.textContent;
+        }
+
+        if (credit) {
+            const creditText = trigger.dataset.galleryCredit ? `Kredit foto: ${trigger.dataset.galleryCredit}` : '';
+            credit.textContent = creditText;
+            credit.hidden = !creditText;
+        }
+
+        modal.hidden = false;
+        document.body.classList.add('gallery-modal-open');
+        closeButton?.focus();
+    };
+
+    document.querySelectorAll('[data-gallery-open]').forEach((trigger) => {
+        trigger.addEventListener('click', () => open(trigger));
+    });
+
+    closeButton?.addEventListener('click', close);
+    backdrop?.addEventListener('click', close);
+    document.addEventListener('keydown', (event) => {
+        if (modal.hidden) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            close();
+        }
+    });
+}
+
+function initAdminModal() {
+    const modal = document.querySelector('[data-admin-modal]');
+    if (!modal) {
+        return;
+    }
+
+    const closeModal = () => {
+        if (modal.dataset.closing === 'true') {
+            return;
+        }
+        modal.dataset.closing = 'true';
+        modal.classList.add('modal-closing');
+        window.setTimeout(() => modal.remove(), 190);
+    };
+
+    modal.querySelectorAll('[data-modal-close]').forEach((btn) => {
+        btn.addEventListener('click', closeModal);
+    });
+
+    const backdrop = modal.querySelector('[data-modal-backdrop]');
+    backdrop?.addEventListener('click', closeModal);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
+    });
+}
+
+function initToasts() {
+    document.querySelectorAll('[data-toast]').forEach((toast) => {
+        const dismiss = () => {
+            if (toast.dataset.dismissed === 'true') {
+                return;
+            }
+            toast.dataset.dismissed = 'true';
+            toast.classList.add('toast-leave');
+            window.setTimeout(() => toast.remove(), 220);
+        };
+
+        const closeBtn = toast.querySelector('[data-toast-close]');
+        closeBtn?.addEventListener('click', dismiss);
+
+        const duration = Number(toast.dataset.toastDuration || 5000);
+        if (duration > 0) {
+            let timer = window.setTimeout(dismiss, duration);
+            toast.addEventListener('mouseenter', () => window.clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => {
+                timer = window.setTimeout(dismiss, 2500);
+            });
+        }
+    });
 }
 
 function initCopyLinks() {

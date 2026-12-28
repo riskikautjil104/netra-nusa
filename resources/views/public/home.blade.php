@@ -5,71 +5,100 @@
 @endphp
 
 <x-layouts.public>
-    {{-- 1. Banner Awal (Full-Bleed dengan Teks Sambutan di Dalam Banner) --}}
-    <section data-no-reveal class="relative w-full overflow-hidden border-b border-line bg-navy">
-        <img
-            src="{{ asset('maskot/banner.png') }}"
-            alt="Ilustrasi hiu berjalan bertotol di dasar pasir laut dangkal — {{ $siteName }}"
-            class="absolute inset-0 h-full w-full object-cover object-center"
-        >
-        <div class="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/65 to-navy/20" aria-hidden="true"></div>
+    <section data-no-reveal class="home-hero home-hero--banner border-b border-line">
+        <img src="{{ asset('maskot/banner.png') }}" alt="" aria-hidden="true" class="home-hero__background">
+        <div class="home-hero__overlay" aria-hidden="true"></div>
 
-        <div class="relative mx-auto flex min-h-[340px] max-w-[1180px] items-center px-4 py-12 sm:min-h-[420px] sm:px-6 lg:min-h-[480px]">
-            <div class="max-w-[56ch] space-y-4">
-                <p class="text-sm font-semibold text-sand">Selamat Datang di Portal Resmi {{ $siteName }}</p>
-                <h1 class="text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-                    {{ $siteLongName }}
+        <div class="home-shell relative grid min-h-[510px] items-center py-14 sm:min-h-[580px] sm:py-16 lg:min-h-[640px] lg:py-20">
+            <div class="home-hero__copy">
+                <p class="public-eyebrow">{{ $siteLongName }} <span aria-hidden="true">·</span> Ternate, Maluku Utara</p>
+                <h1 class="mt-5 max-w-[12ch] font-heading text-[clamp(2.75rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.065em] text-navy">
+                    Menjaga laut,<br><em class="font-normal text-teal">menguatkan pesisir.</em>
                 </h1>
-                <p class="text-base leading-relaxed text-paper/95 sm:text-lg">
-                    Pusat dokumentasi ekologi laut, pemantauan ekosistem pesisir, publikasi kajian, dan tata kelola lembaga yang terbuka dan dapat diverifikasi.
+                <p class="mt-6 max-w-[48ch] text-[17px] leading-[1.7] text-ink sm:text-lg">
+                    Kami bekerja di antara ekosistem laut, pengetahuan lokal, dan kebutuhan masyarakat pesisir—dengan dokumentasi yang bisa dibaca, diperiksa, dan dipakai bersama.
                 </p>
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="{{ route('programs.index') }}" class="btn-hover inline-flex items-center rounded-[4px] bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy">
-                        Lihat Program
+                <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a href="{{ route('programs.index') }}" class="btn-hover inline-flex items-center gap-3 bg-teal px-4 py-3 text-sm font-bold text-white hover:bg-navy">
+                        Lihat kerja kami <span aria-hidden="true">↗</span>
                     </a>
-                    <a href="{{ route('contact.create') }}" class="btn-hover inline-flex items-center rounded-[4px] border border-white/60 bg-navy/40 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-navy">
-                        Hubungi Kami
+                    <a href="{{ route('posts.index') }}" class="home-hero__secondary-link inline-flex items-center gap-2 border-b border-navy/40 pb-1 text-sm font-bold text-navy hover:border-teal hover:text-teal">
+                        Baca warta lapangan <span aria-hidden="true">→</span>
                     </a>
                 </div>
+
+                <dl class="mt-12 grid max-w-[36rem] grid-cols-3 gap-4 border-t border-line pt-4 text-xs">
+                    <div>
+                        <dt class="font-bold uppercase tracking-[0.14em] text-muted">Berpijak di</dt>
+                        <dd class="mt-1.5 font-heading text-base font-bold text-navy">Maluku Utara</dd>
+                    </div>
+                    <div>
+                        <dt class="font-bold uppercase tracking-[0.14em] text-muted">Fokus kerja</dt>
+                        <dd class="mt-1.5 font-heading text-base font-bold text-navy">Laut &amp; pesisir</dd>
+                    </div>
+                    <div>
+                        <dt class="font-bold uppercase tracking-[0.14em] text-muted">Cara kerja</dt>
+                        <dd class="mt-1.5 font-heading text-base font-bold text-navy">Terbuka &amp; kolaboratif</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="home-hero__banner-note" aria-hidden="true">
+                <span>FIELD NOTE</span>
+                <strong>01 / 04</strong>
+                <small>Hiu bintik · ekosistem pesisir</small>
             </div>
         </div>
     </section>
 
-    {{-- 2. Ringkasan Tentang Lembaga --}}
-    @if ($aboutHistory || $aboutVisionMission)
-        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-paper py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-                <div class="grid gap-8 md:grid-cols-12 md:items-start">
-                    <div class="md:col-span-4 space-y-4">
-                        <p class="text-xs font-bold uppercase tracking-wider text-teal">Tentang Kami</p>
-                        <h2 class="text-2xl font-bold leading-tight text-navy sm:text-3xl">Mengenal NETRA NUSA</h2>
-                        <p class="text-base leading-relaxed text-muted">
-                            Sejarah singkat, visi, dan misi lembaga sebagai dasar kerja konservasi laut dan pemberdayaan masyarakat nelayan di Maluku Utara.
-                        </p>
-                    </div>
+    <section data-scroll-reveal class="home-signal border-b border-line bg-navy text-white">
+        <div class="home-shell grid gap-0 md:grid-cols-3">
+            <div data-scroll-reveal class="home-signal__item" style="--reveal-delay: 0ms">
+                <span class="home-signal__index">01</span>
+                <div><h2>Ekosistem</h2><p>Terumbu karang, lamun, mangrove, dan perairan yang saling terhubung.</p></div>
+            </div>
+            <div data-scroll-reveal class="home-signal__item" style="--reveal-delay: 80ms">
+                <span class="home-signal__index">02</span>
+                <div><h2>Masyarakat</h2><p>Nelayan dan komunitas pesisir sebagai bagian penting dari solusi.</p></div>
+            </div>
+            <div data-scroll-reveal class="home-signal__item" style="--reveal-delay: 160ms">
+                <span class="home-signal__index">03</span>
+                <div><h2>Pengetahuan</h2><p>Data, cerita, dan pembelajaran yang dibagikan untuk kerja yang lebih baik.</p></div>
+            </div>
+        </div>
+    </section>
 
-                    <div class="grid gap-6 border-l-0 border-line md:col-span-8 md:grid-cols-2 md:border-l md:pl-8">
+    @if ($aboutHistory || $aboutVisionMission)
+        <section data-scroll-reveal class="public-section home-about bg-paper">
+            <div class="home-shell">
+                <div class="public-section__heading">
+                    <span class="public-section__number">01</span>
+                    <div>
+                        <p class="public-eyebrow">Tentang Kami</p>
+                        <h2>Kerja yang dimulai dari tempat kita berpijak.</h2>
+                    </div>
+                </div>
+
+                <div class="mt-10 grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+                    <div class="home-section-intro">
+                        <p>NETRA NUSA hadir untuk merawat hubungan antara laut yang sehat, penghidupan pesisir, dan keputusan yang dibuat dengan pengetahuan yang cukup.</p>
+                        <a href="{{ route('about.show', 'profil-lembaga') }}" class="public-arrow-link mt-6">Kenali lembaga <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="grid gap-8 sm:grid-cols-2">
                         @if ($aboutHistory)
-                            <article class="space-y-3">
-                                <h3 class="text-xl font-bold text-navy">Sejarah</h3>
-                                <p class="text-base leading-relaxed text-ink">
-                                    {{ \Illuminate\Support\Str::limit(strip_tags($aboutHistory->body), 300) }}
-                                </p>
-                                <a href="{{ route('about.show', $aboutHistory->slug) }}" class="text-sm font-semibold text-teal hover:underline">
-                                    Baca sejarah &rarr;
-                                </a>
+                            <article data-scroll-reveal class="home-note-block" style="--reveal-delay: 0ms">
+                                <span class="home-note-block__label">Catatan 01</span>
+                                <h3>Sejarah</h3>
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($aboutHistory->body), 300) }}</p>
+                                <a href="{{ route('about.show', $aboutHistory->slug) }}" class="public-arrow-link">Baca sejarah <span aria-hidden="true">→</span></a>
                             </article>
                         @endif
-
                         @if ($aboutVisionMission)
-                            <article class="space-y-3">
-                                <h3 class="text-xl font-bold text-navy">Visi, Misi, dan Nilai</h3>
-                                <p class="text-base leading-relaxed text-ink">
-                                    {{ \Illuminate\Support\Str::limit(strip_tags($aboutVisionMission->body), 300) }}
-                                </p>
-                                <a href="{{ route('about.show', $aboutVisionMission->slug) }}" class="text-sm font-semibold text-teal hover:underline">
-                                    Lihat visi dan misi &rarr;
-                                </a>
+                            <article data-scroll-reveal class="home-note-block" style="--reveal-delay: 90ms">
+                                <span class="home-note-block__label">Catatan 02</span>
+                                <h3>Visi, misi, dan nilai</h3>
+                                <p>{{ \Illuminate\Support\Str::limit(strip_tags($aboutVisionMission->body), 300) }}</p>
+                                <a href="{{ route('about.show', $aboutVisionMission->slug) }}" class="public-arrow-link">Lihat arah kerja <span aria-hidden="true">→</span></a>
                             </article>
                         @endif
                     </div>
@@ -78,102 +107,70 @@
         </section>
     @endif
 
-    {{-- 3. Ringkasan Berita & Program (Latar: Putih Bersih) --}}
     @if ($recentPosts->isNotEmpty() || $programs->isNotEmpty())
-        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-white py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-                <div class="grid gap-10 md:grid-cols-12 items-start">
-                    @if ($recentPosts->isNotEmpty())
-                        <div class="{{ $programs->isNotEmpty() ? 'md:col-span-7' : 'md:col-span-12' }} space-y-4">
-                            <div class="flex items-baseline justify-between border-b border-line pb-3">
-                                <h2 class="text-xl font-bold text-navy">Berita Terbaru</h2>
-                                <a href="{{ route('posts.index') }}" class="text-sm font-semibold text-teal hover:underline">
-                                    Semua berita &rarr;
-                                </a>
-                            </div>
+        <section data-scroll-reveal class="public-section home-work bg-white">
+            <div class="home-shell">
+                <div class="public-section__heading">
+                    <span class="public-section__number">02</span>
+                    <div>
+                        <p class="public-eyebrow">Kerja &amp; warta</p>
+                        <h2>Apa yang sedang kami kerjakan.</h2>
+                    </div>
+                    <p class="public-section__aside">Dokumentasi terbaru dari program, riset, dan percakapan yang berlangsung di lapangan.</p>
+                </div>
 
-                            <div class="divide-y divide-line">
-                                @foreach ($recentPosts as $post)
-                                    @php
-                                        $postMedia = $post->featuredMedia;
-                                        $showPostMedia = $postMedia && $postMedia->isImage() && $postMedia->consent_status->allowsPublicDisplay();
-                                    @endphp
-                                    <article class="py-4 flex items-start gap-4">
-                                        @if ($showPostMedia)
-                                            <a href="{{ route('posts.show', $post->slug) }}" class="shrink-0">
-                                                <img
-                                                    src="{{ route('media.show', $postMedia) }}"
-                                                    alt="{{ $postMedia->alt_text }}"
-                                                    loading="lazy"
-                                                    class="h-20 w-28 rounded-[4px] border border-line object-cover"
-                                                >
-                                            </a>
-                                        @endif
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-                                                <span class="font-semibold text-navy">{{ $post->type->label() }}</span>
-                                                <span>&middot;</span>
-                                                <span>{{ $post->published_at?->setTimezone($tz)->format('d M Y') }}</span>
-                                                @if ($post->category)
-                                                    <span>&middot;</span>
-                                                    <span>{{ $post->category->name }}</span>
-                                                @endif
-                                            </div>
-                                            <h3 class="text-lg font-bold text-navy">
-                                                <a href="{{ route('posts.show', $post->slug) }}" class="hover:text-teal hover:underline">
-                                                    {{ $post->title }}
-                                                </a>
-                                            </h3>
-                                            @if ($post->excerpt)
-                                                <p class="text-sm leading-relaxed text-ink max-w-[65ch]">{{ $post->excerpt }}</p>
-                                            @endif
-                                        </div>
-                                    </article>
-                                @endforeach
+                <div class="mt-10 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+                    @if ($recentPosts->isNotEmpty())
+                        @php
+                            $featuredPost = $recentPosts->first();
+                            $featuredMedia = $featuredPost->featuredMedia;
+                            $showFeaturedMedia = $featuredMedia && $featuredMedia->isImage() && $featuredMedia->consent_status->allowsPublicDisplay();
+                        @endphp
+                        <div>
+                            <div class="mb-5 flex items-baseline justify-between border-b border-line pb-3">
+                                <h3 class="font-heading text-2xl font-bold tracking-[-0.03em] text-navy">Berita Terbaru</h3>
+                                <a href="{{ route('posts.index') }}" class="public-arrow-link">Semua warta <span aria-hidden="true">↗</span></a>
                             </div>
+                            <article data-scroll-reveal class="home-featured-story group" style="--reveal-delay: 0ms">
+                                <a href="{{ route('posts.show', $featuredPost->slug) }}" class="home-featured-story__media">
+                                    @if ($showFeaturedMedia)
+                                        <img src="{{ route('media.show', $featuredMedia) }}" alt="{{ $featuredMedia->alt_text }}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                                    @else
+                                        <div class="flex h-full items-end bg-sand p-5"><span class="public-eyebrow">{{ $featuredPost->type->label() }}</span></div>
+                                    @endif
+                                </a>
+                                <div class="mt-5 max-w-[58ch]">
+                                    <div class="public-meta"><span>{{ $featuredPost->type->label() }}</span><span>·</span><span>{{ $featuredPost->published_at?->setTimezone($tz)->format('d M Y') }}</span></div>
+                                    <h4 class="mt-2 font-heading text-3xl font-bold leading-[1.08] tracking-[-0.04em] text-navy sm:text-4xl"><a href="{{ route('posts.show', $featuredPost->slug) }}" class="hover:text-teal">{{ $featuredPost->title }}</a></h4>
+                                    @if ($featuredPost->excerpt)<p class="mt-3 text-[15px] leading-relaxed text-muted">{{ $featuredPost->excerpt }}</p>@endif
+                                    <a href="{{ route('posts.show', $featuredPost->slug) }}" class="public-arrow-link mt-5">Baca liputan <span aria-hidden="true">→</span></a>
+                                </div>
+                            </article>
+
+                            @foreach ($recentPosts->skip(1) as $post)
+                                <article data-scroll-reveal class="home-story-row" style="--reveal-delay: {{ ($loop->index + 1) * 80 }}ms">
+                                    <div class="public-meta"><span>{{ $post->type->label() }}</span><span>·</span><span>{{ $post->published_at?->setTimezone($tz)->format('d M Y') }}</span></div>
+                                    <div><h4 class="font-heading text-xl font-bold leading-tight text-navy"><a href="{{ route('posts.show', $post->slug) }}" class="hover:text-teal">{{ $post->title }}</a></h4>@if ($post->excerpt)<p class="mt-1.5 text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($post->excerpt, 120) }}</p>@endif</div>
+                                    <a href="{{ route('posts.show', $post->slug) }}" aria-label="Baca {{ $post->title }}" class="text-xl text-teal hover:text-navy">↗</a>
+                                </article>
+                            @endforeach
                         </div>
                     @endif
 
                     @if ($programs->isNotEmpty())
-                        <div class="{{ $recentPosts->isNotEmpty() ? 'md:col-span-5' : 'md:col-span-12' }} space-y-4">
-                            <div class="flex items-baseline justify-between border-b border-line pb-3">
-                                <h2 class="text-xl font-bold text-navy">Program Kerja</h2>
-                                <a href="{{ route('programs.index') }}" class="text-sm font-semibold text-teal hover:underline">
-                                    Semua program &rarr;
-                                </a>
+                        <div>
+                            <div class="mb-5 flex items-baseline justify-between border-b border-line pb-3">
+                                <h3 class="font-heading text-2xl font-bold tracking-[-0.03em] text-navy">Program Kerja</h3>
+                                <a href="{{ route('programs.index') }}" class="public-arrow-link">Lihat semua <span aria-hidden="true">↗</span></a>
                             </div>
-
-                            <div class="divide-y divide-line">
+                            <div class="home-program-list">
                                 @foreach ($programs as $program)
-                                    @php
-                                        $progMedia = $program->featuredMedia;
-                                        $showProgMedia = $progMedia && $progMedia->isImage() && $progMedia->consent_status->allowsPublicDisplay();
-                                    @endphp
-                                    <article class="py-4 flex items-start gap-4">
-                                        @if ($showProgMedia)
-                                            <a href="{{ route('programs.show', $program->slug) }}" class="shrink-0">
-                                                <img
-                                                    src="{{ route('media.show', $progMedia) }}"
-                                                    alt="{{ $progMedia->alt_text }}"
-                                                    loading="lazy"
-                                                    class="h-16 w-24 rounded-[4px] border border-line object-cover"
-                                                >
-                                            </a>
-                                        @endif
-                                        <div class="min-w-0 space-y-1">
-                                            <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
-                                                <span class="font-semibold text-navy">{{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}</span>
-                                                @if ($program->location)
-                                                    <span>&middot;</span>
-                                                    <span>{{ $program->location }}</span>
-                                                @endif
-                                            </div>
-                                            <h3 class="text-base font-bold text-navy">
-                                                <a href="{{ route('programs.show', $program->slug) }}" class="hover:text-teal hover:underline">
-                                                    {{ $program->title }}
-                                                </a>
-                                            </h3>
-                                            <p class="text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($program->summary, 110) }}</p>
+                                    <article data-scroll-reveal class="home-program-row" style="--reveal-delay: {{ $loop->index * 80 }}ms">
+                                        <span class="home-program-row__number">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                                        <div>
+                                            <div class="public-meta"><span>{{ $program->location ?? 'Maluku Utara' }}</span></div>
+                                            <h4 class="mt-1 font-heading text-xl font-bold leading-tight text-navy"><a href="{{ route('programs.show', $program->slug) }}" class="hover:text-teal">{{ $program->title }}</a></h4>
+                                            <p class="mt-1.5 text-sm leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($program->summary, 125) }}</p>
                                         </div>
                                     </article>
                                 @endforeach
@@ -185,227 +182,105 @@
         </section>
     @endif
 
-    {{-- 3. Ringkasan Infografis Pilihan (Latar: Biru Laut Lembut / Sand) --}}
-    @if ($infographics->isNotEmpty())
-        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-sand/60 py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6 space-y-6">
-                <div class="flex items-baseline justify-between border-b border-navy/15 pb-3">
-                    <h2 class="text-xl font-bold text-navy">Infografis Pilihan</h2>
-                    <a href="{{ route('infographics.index') }}" class="text-sm font-semibold text-teal hover:underline">
-                        Semua infografis &rarr;
-                    </a>
-                </div>
-
-                <div class="grid gap-6 md:grid-cols-3">
-                    @foreach ($infographics as $item)
-                        <article class="space-y-3">
-                            <x-data-figure :infographic="$item" />
-                            <p class="text-sm">
-                                <a href="{{ route('infographics.show', $item->slug) }}" class="font-semibold text-teal hover:underline">
-                                    Lihat detail &rarr;
-                                </a>
-                            </p>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- 4. Ringkasan Publikasi Terbaru (Latar: Sea-Foam Paper) --}}
-    @if ($publications->isNotEmpty())
-        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-paper py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6 space-y-6">
-                <div class="flex items-baseline justify-between border-b border-line pb-3">
-                    <h2 class="text-xl font-bold text-navy">Publikasi Terbaru</h2>
-                    <a href="{{ route('publications.index') }}" class="text-sm font-semibold text-teal hover:underline">
-                        Semua publikasi &rarr;
-                    </a>
-                </div>
-
-                <div class="grid gap-6 md:grid-cols-3">
-                    @foreach ($publications as $item)
-                        @php
-                            $pubCover = $item->coverMedia;
-                            $showPubCover = $pubCover && $pubCover->isImage() && $pubCover->consent_status->allowsPublicDisplay();
-                        @endphp
-                        <article class="card-hover group border border-line bg-white p-5 rounded-[4px] flex flex-col justify-between gap-4">
-                            <div class="space-y-3">
-                                @if ($showPubCover)
-                                    <a href="{{ route('publications.show', $item->slug) }}" class="block overflow-hidden rounded-[4px] border border-line">
-                                        <img
-                                            src="{{ route('media.show', $pubCover) }}"
-                                            alt="{{ $pubCover->alt_text }}"
-                                            loading="lazy"
-                                            class="h-36 w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                                        >
-                                    </a>
-                                @endif
-                                <p class="text-xs text-muted">
-                                    <span class="font-semibold text-navy">{{ $item->type }}</span> &middot; {{ $item->year }}
-                                </p>
-                                <h3 class="text-base font-bold text-navy">
-                                    <a href="{{ route('publications.show', $item->slug) }}" class="hover:text-teal hover:underline">
-                                        {{ $item->title }}
-                                    </a>
-                                </h3>
-                                @if ($item->summary)
-                                    <p class="text-sm text-muted">{{ \Illuminate\Support\Str::limit($item->summary, 110) }}</p>
-                                @endif
-                            </div>
-
-                            @if ($item->fileMedia)
-                                <p class="text-xs border-t border-line pt-3">
-                                    <a href="{{ route('publications.download', $item->slug) }}" class="font-semibold text-teal hover:underline">
-                                        Unduh PDF ({{ $item->fileMedia->formattedSize() }})
-                                    </a>
-                                </p>
-                            @endif
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- 5. Tim & Pengurus Lembaga — Carousel Otomatis (Latar: Putih Bersih) --}}
-    @if ($teamMembers->isNotEmpty())
-        <section data-scroll-reveal data-team-carousel class="scroll-reveal w-full border-b border-line bg-white py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-3">
+    @if ($infographics->isNotEmpty() || $publications->isNotEmpty())
+        <section data-scroll-reveal class="public-section home-knowledge bg-sand/50">
+            <div class="home-shell">
+                <div class="public-section__heading">
+                    <span class="public-section__number">03</span>
                     <div>
-                        <h2 class="text-xl font-bold text-navy">Tim &amp; Pengurus Lembaga</h2>
-                        @if ($currentPeriod)
-                            <p class="mt-0.5 text-xs text-muted">Periode {{ $currentPeriod->name }}</p>
-                        @endif
+                        <p class="public-eyebrow">Pengetahuan terbuka</p>
+                        <h2>Data yang bisa dibawa pulang.</h2>
                     </div>
-
-                    <div class="flex items-center gap-2">
-                        <button type="button" data-team-prev aria-label="Pengurus sebelumnya" class="rounded-[4px] border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy">
-                            &larr;
-                        </button>
-                        <button type="button" data-team-next aria-label="Pengurus berikutnya" class="rounded-[4px] border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy">
-                            &rarr;
-                        </button>
-                        <button type="button" data-team-pause aria-pressed="false" class="rounded-[4px] border border-line bg-paper px-3 py-1.5 text-xs font-semibold text-muted hover:border-navy hover:text-navy">
-                            Jeda
-                        </button>
-                        <a href="{{ route('organization.index') }}" class="ml-2 text-sm font-semibold text-teal hover:underline">
-                            Struktur lengkap &rarr;
-                        </a>
-                    </div>
+                    <p class="public-section__aside">Infografis dan publikasi untuk membantu membaca perubahan di laut dan pesisir.</p>
                 </div>
 
-                <div
-                    data-team-track
-                    role="region"
-                    aria-label="Daftar pengurus lembaga"
-                    tabindex="0"
-                    class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2"
-                >
-                    @foreach ($teamMembers as $member)
-                        <article
-                            data-team-card
-                            class="card-hover group snap-start shrink-0 w-[260px] sm:w-[280px] border border-line bg-paper rounded-[4px] overflow-hidden flex flex-col"
-                        >
-                            <div class="aspect-[4/3] w-full bg-sand/50 border-b border-line overflow-hidden">
-                                @if ($member->person->hasPublicPhoto())
-                                    <img
-                                        src="{{ route('media.show', $member->person->photo) }}"
-                                        alt="Foto {{ $member->person->name }}"
-                                        loading="lazy"
-                                        class="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.04]"
-                                    >
-                                @else
-                                    <div class="flex h-full w-full items-center justify-center bg-sand text-2xl font-bold text-navy" aria-hidden="true">
-                                        {{ mb_strtoupper(mb_substr($member->person->name, 0, 2)) }}
-                                    </div>
-                                @endif
-                            </div>
-
-                            <div class="flex-1 p-5 flex flex-col justify-between gap-3 bg-white">
-                                <div class="space-y-1.5">
-                                    <p class="text-xs font-semibold text-teal">{{ $member->position->name }}</p>
-                                    <h3 class="text-lg font-bold leading-snug text-navy">{{ $member->person->name }}</h3>
-                                    @if ($member->person->hasPublicConsent() && $member->person->bio)
-                                        <p class="text-xs leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($member->person->bio, 95) }}</p>
-                                    @endif
-                                </div>
-
-                                <p class="border-t border-line pt-2.5 text-xs font-medium text-ink">
-                                    {{ $member->unit?->name ?? 'Pimpinan Lembaga' }}
-                                </p>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    {{-- 6. Mitra Kerja Sama (Latar: Biru Laut Lembut / Sand) --}}
-    @if ($partners->isNotEmpty())
-        <section data-scroll-reveal class="scroll-reveal w-full border-b border-line bg-sand/45 py-12">
-            <div class="mx-auto max-w-[1180px] px-4 sm:px-6 space-y-5">
-                <div class="flex items-baseline justify-between border-b border-navy/15 pb-3">
-                    <h2 class="text-xl font-bold text-navy">Mitra Kerja Sama</h2>
-                    <a href="{{ route('partners.index') }}" class="text-sm font-semibold text-teal hover:underline">
-                        Semua mitra &rarr;
-                    </a>
-                </div>
-
-                <div class="grid gap-5 sm:grid-cols-3">
-                    @foreach ($partners as $partner)
-                        <div class="card-hover border border-line bg-white p-5 rounded-[4px] flex items-center gap-4">
-                            @if ($partner->hasPublicLogo())
-                                <img
-                                    src="{{ route('media.show', $partner->logo) }}"
-                                    alt="Logo {{ $partner->name }}"
-                                    loading="lazy"
-                                    class="h-12 w-16 shrink-0 object-contain"
-                                >
-                            @endif
-                            <div class="min-w-0">
-                                <p class="text-sm font-bold text-navy">{{ $partner->name }}</p>
-                                @if ($partner->description)
-                                    <p class="mt-0.5 text-xs text-muted">{{ \Illuminate\Support\Str::limit($partner->description, 75) }}</p>
-                                @endif
+                @if ($infographics->isNotEmpty())
+                        <div class="mt-10">
+                            <h3 class="mb-5 font-heading text-2xl font-bold tracking-[-0.03em] text-navy">Infografis Pilihan</h3>
+                            <div class="grid gap-6 md:grid-cols-3">
+                            @foreach ($infographics as $item)
+                                <article data-scroll-reveal class="home-figure group" style="--reveal-delay: {{ $loop->index * 80 }}ms">
+                                    <x-data-figure :infographic="$item" />
+                                    <a href="{{ route('infographics.show', $item->slug) }}" class="public-arrow-link mt-3">Lihat infografis <span aria-hidden="true">↗</span></a>
+                                </article>
+                            @endforeach
                             </div>
                         </div>
+                @endif
+
+                @if ($publications->isNotEmpty())
+                    <div class="mt-14 border-t border-navy/20 pt-8">
+                        <div class="mb-5 flex items-baseline justify-between">
+                            <h3 class="font-heading text-2xl font-bold tracking-[-0.03em] text-navy">Publikasi Terbaru</h3>
+                            <a href="{{ route('publications.index') }}" class="public-arrow-link">Semua publikasi <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div class="grid gap-4 md:grid-cols-3">
+                            @foreach ($publications as $item)
+                                <article data-scroll-reveal class="home-publication-row" style="--reveal-delay: {{ $loop->index * 80 }}ms">
+                                    <span class="home-publication-row__year">{{ $item->year }}</span>
+                                    <div><p class="public-meta">{{ $item->type }}</p><h4 class="mt-1.5 font-heading text-lg font-bold leading-tight text-navy"><a href="{{ route('publications.show', $item->slug) }}" class="hover:text-teal">{{ $item->title }}</a></h4></div>
+                                    @if ($item->fileMedia)<a href="{{ route('publications.download', $item->slug) }}" class="text-xs font-bold text-teal hover:text-navy" aria-label="Unduh {{ $item->title }}">PDF ↗</a>@endif
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+            </div>
+        </section>
+    @endif
+
+    @if ($teamMembers->isNotEmpty())
+        <section data-scroll-reveal data-team-carousel class="public-section home-team bg-paper">
+            <div class="home-shell">
+                <div class="public-section__heading">
+                    <span class="public-section__number">04</span>
+                    <div><p class="public-eyebrow">Orang-orang di balik kerja</p><h2>Tim yang merawat proses.</h2></div>
+                    <div class="flex items-center gap-2 lg:justify-self-end">
+                        <button type="button" data-team-prev aria-label="Pengurus sebelumnya" class="home-carousel-button">←</button>
+                        <button type="button" data-team-next aria-label="Pengurus berikutnya" class="home-carousel-button">→</button>
+                        <a href="{{ route('organization.index') }}" class="public-arrow-link ml-2">Struktur lengkap <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+                @if ($currentPeriod)<p class="mt-2 pl-0 text-xs text-muted sm:pl-[4.5rem]">Periode {{ $currentPeriod->name }}</p>@endif
+                <div data-team-track role="region" aria-label="Daftar pengurus lembaga" tabindex="0" class="mt-8 flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3">
+                    @foreach ($teamMembers as $member)
+                        <article data-scroll-reveal data-team-card class="home-person-card group snap-start shrink-0" style="--reveal-delay: {{ $loop->index * 70 }}ms">
+                            <div class="home-person-card__portrait">
+                                @if ($member->person->hasPublicPhoto())
+                                    <img src="{{ route('media.show', $member->person->photo) }}" alt="Foto {{ $member->person->name }}" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+                                @else
+                                    <span aria-hidden="true">{{ mb_strtoupper(mb_substr($member->person->name, 0, 2)) }}</span>
+                                @endif
+                            </div>
+                            <div class="pt-4"><p class="public-meta text-teal">{{ $member->position->name }}</p><h3 class="mt-1 font-heading text-xl font-bold leading-tight text-navy">{{ $member->person->name }}</h3><p class="mt-3 border-t border-line pt-3 text-xs text-muted">{{ $member->unit?->name ?? 'Pimpinan lembaga' }}</p></div>
+                        </article>
                     @endforeach
                 </div>
             </div>
         </section>
     @endif
 
-    {{-- 7. Maskot Edukasi Pesisir & CTA Kolaborasi (Latar: Sea-Foam Paper) --}}
-    <section data-scroll-reveal class="scroll-reveal w-full bg-paper py-12">
-        <div class="mx-auto max-w-[1180px] px-4 sm:px-6">
-            <div class="grid gap-8 border border-line bg-white p-6 sm:p-8 rounded-[4px] md:grid-cols-12 items-center">
-                <div class="md:col-span-5 space-y-4">
-                    <h2 class="text-2xl font-bold text-navy">Sahabat Pesisir dan Terumbu Karang</h2>
-                    <p class="text-base leading-relaxed text-ink">
-                        Hiu berjalan bintik hidup di perairan dangkal, lamun, dan terumbu karang Indonesia Timur. Keberadaannya bergantung pada pesisir yang bersih dari sampah plastik dan habitat karang yang tidak rusak.
-                    </p>
-                    <div class="pt-1">
-                        <a href="{{ route('contact.create') }}" class="inline-flex items-center rounded-[4px] bg-teal px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy">
-                            Hubungi &amp; Kolaborasi
+    @if ($partners->isNotEmpty())
+        <section data-scroll-reveal class="home-partners border-y border-line bg-white">
+            <div class="home-shell flex flex-col gap-6 py-8 lg:flex-row lg:items-center lg:justify-between">
+                <div><p class="public-eyebrow">Dikerjakan bersama</p><h2 class="mt-1 font-heading text-2xl font-bold tracking-[-0.03em] text-navy">Mitra Kerja Sama</h2></div>
+                <div class="grid flex-1 gap-3 sm:grid-cols-3 lg:ml-14">
+                    @foreach ($partners as $partner)
+                        <a data-scroll-reveal href="{{ $partner->website_url ?: route('partners.index') }}" @if ($partner->website_url) target="_blank" rel="noopener noreferrer" @endif class="home-partner-mark group" style="--reveal-delay: {{ $loop->index * 80 }}ms">
+                            @if ($partner->hasPublicLogo())<img src="{{ route('media.show', $partner->logo) }}" alt="Logo {{ $partner->name }}" loading="lazy" class="h-9 w-12 shrink-0 object-contain grayscale transition duration-300 group-hover:grayscale-0">@endif
+                            <span>{{ $partner->name }}</span>
                         </a>
-                    </div>
+                    @endforeach
                 </div>
-
-                <figure class="md:col-span-7">
-                    <img
-                        src="{{ asset('maskot/Lembar Pose Hiu Bintik Ceria.png') }}"
-                        alt="Empat pose ilustrasi maskot hiu bintik {{ $siteName }}: berjalan di pasir, menyapa, berlindung di karang, dan memungut botol plastik"
-                        loading="lazy"
-                        class="w-full rounded-[4px] border border-line object-cover"
-                    >
-                    <figcaption class="mt-2 text-xs text-muted">
-                        Lembar pose maskot edukasi {{ $siteName }}: menjaga habitat karang dan mengurangi sampah plastik di laut dangkal.
-                    </figcaption>
-                </figure>
+                <a href="{{ route('partners.index') }}" class="public-arrow-link shrink-0">Semua mitra <span aria-hidden="true">↗</span></a>
             </div>
+        </section>
+    @endif
+
+    <section data-scroll-reveal class="home-cta bg-paper">
+        <div class="home-shell grid items-center gap-8 py-14 lg:grid-cols-[0.82fr_1.18fr] lg:py-20">
+            <div><p class="public-eyebrow">Sahabat pesisir</p><h2 class="mt-3 max-w-[14ch] font-heading text-4xl font-bold leading-[0.98] tracking-[-0.05em] text-navy sm:text-5xl">Mari bikin kerja ini berarti.</h2><p class="mt-5 max-w-[42ch] leading-relaxed text-muted">Punya pertanyaan, data, cerita lapangan, atau ide kolaborasi? Kami terbuka untuk memulai percakapan.</p><a href="{{ route('contact.create') }}" class="btn-hover mt-7 inline-flex items-center gap-3 bg-teal px-4 py-3 text-sm font-bold text-white hover:bg-navy">Hubungi kami <span aria-hidden="true">↗</span></a></div>
+            <figure><img src="{{ asset('maskot/Lembar Pose Hiu Bintik Ceria.png') }}" alt="Empat pose ilustrasi maskot hiu bintik {{ $siteName }}" loading="lazy" class="w-full border border-line bg-[#f2ede2] object-cover"><figcaption class="mt-2 text-[11px] text-muted">Maskot edukasi {{ $siteName }}: menjaga habitat karang dan mengurangi sampah plastik di laut dangkal.</figcaption></figure>
         </div>
     </section>
 </x-layouts.public>

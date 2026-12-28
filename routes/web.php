@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Public\AboutController as PublicAboutController;
 use App\Http\Controllers\Public\ContactController as PublicContactController;
+use App\Http\Controllers\Public\FaqController as PublicFaqController;
 use App\Http\Controllers\Public\GalleryController as PublicGalleryController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\InfographicController as PublicInfographicController;
@@ -37,6 +38,7 @@ Route::get('/halaman/{slug}', [PublicPageController::class, 'show'])->name('page
 Route::get('/media/{media:uuid}', [PublicMediaController::class, 'show'])->name('media.show');
 Route::get('/kontak', [PublicContactController::class, 'create'])->name('contact.create');
 Route::post('/kontak', [PublicContactController::class, 'store'])->name('contact.store');
+Route::get('/faq', [PublicFaqController::class, 'index'])->name('faq.index');
 Route::get('/kebijakan-privasi', [PublicContactController::class, 'privacy'])->name('privacy');
 Route::get('/pencarian', [PublicSearchController::class, 'index'])->name('search');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');

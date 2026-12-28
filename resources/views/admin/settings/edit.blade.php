@@ -1,13 +1,14 @@
 <x-layouts.admin title="Pengaturan Lembaga">
     <div class="mx-auto max-w-[720px] space-y-6">
         <div class="border-b border-line pb-4">
-            <h1 class="text-2xl font-bold text-navy">Pengaturan Identitas Situs</h1>
+            <p class="text-xs font-bold uppercase tracking-wider text-teal">Konfigurasi Sistem</p>
+            <h1 class="mt-1 text-2xl font-bold text-navy">Pengaturan Identitas Situs</h1>
             <p class="mt-1 text-sm text-muted">
-                Nama resmi lembaga dan zona waktu tampilan dikelola dari halaman ini.
+                Nama resmi lembaga, email kontak, dan zona waktu tampilan dikelola dari halaman ini.
             </p>
         </div>
 
-        <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-5 border border-line bg-white p-6 rounded-[4px]">
+        <form method="POST" action="{{ route('admin.settings.update') }}" class="space-y-5 rounded-[6px] border border-line bg-white p-6">
             @csrf
             @method('PUT')
 
@@ -57,7 +58,9 @@
                     <x-button type="submit">Simpan Pengaturan</x-button>
                 </div>
             @else
-                <p class="text-sm text-muted">Hanya Superadmin yang dapat menyimpan perubahan pengaturan.</p>
+                <p class="rounded-[4px] bg-sand/60 px-3 py-2 text-xs font-medium text-navy">
+                    Hanya Superadmin yang dapat menyimpan perubahan pengaturan.
+                </p>
             @endcan
         </form>
     </div>

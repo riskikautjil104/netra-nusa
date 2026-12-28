@@ -7,65 +7,62 @@
         : collect();
 @endphp
 
-<footer class="border-t border-navy/20 bg-navy text-white">
-    <div class="mx-auto max-w-[1180px] px-4 py-12 sm:px-6">
-        <div class="grid gap-10 md:grid-cols-12">
-            {{-- Identitas Lembaga --}}
-            <div class="md:col-span-5 space-y-4">
-                <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <img
-                        src="{{ asset('logo/logo.jpeg') }}"
-                        alt="Logo {{ $siteName }}"
-                        class="h-12 w-12 rounded-full bg-white p-0.5 object-cover"
-                    >
+<footer class="public-footer bg-navy text-white">
+    <div class="mx-auto max-w-[1240px] px-5 py-14 sm:px-8 lg:py-16">
+        <div class="grid gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+                <div class="public-footer__mark mb-5 flex items-start gap-3">
+                    <img src="{{ asset('logo/logo.jpeg') }}" alt="Logo {{ $siteName }}" class="h-12 w-12 rounded-full bg-white object-cover p-0.5">
                     <div>
-                        <p class="font-heading text-lg font-bold tracking-tight text-white">{{ $siteName }}</p>
-                        <p class="text-xs text-sand">{{ $siteLongName }}</p>
+                        <p class="font-heading text-xl font-bold tracking-[-0.03em] text-white">{{ $siteName }}</p>
+                        <p class="mt-1 max-w-[30ch] text-xs leading-relaxed text-sand">{{ $siteLongName }}</p>
                     </div>
-                </a>
-
-                <p class="max-w-[44ch] text-sm leading-relaxed text-white/80">
-                    Portal dokumentasi ekologi laut, pemantauan ekosistem pesisir, dan publikasi kajian berbasis data yang terbuka untuk masyarakat.
+                </div>
+                <p class="max-w-[46ch] text-[15px] leading-relaxed text-white/75">
+                    Kerja ekologi laut yang berpijak pada data, pengetahuan lokal, dan hubungan jangka panjang dengan masyarakat pesisir.
                 </p>
-
                 @if ($contactEmail)
-                    <p class="text-sm text-sand">
-                        Kontak resmi: <a href="mailto:{{ $contactEmail }}" class="font-semibold text-white hover:underline">{{ $contactEmail }}</a>
-                    </p>
+                    <a href="mailto:{{ $contactEmail }}" class="mt-5 inline-flex items-center gap-2 border-b border-sand/60 pb-1 text-sm font-semibold text-sand hover:border-white hover:text-white">{{ $contactEmail }} <span aria-hidden="true">↗</span></a>
                 @endif
             </div>
 
-            {{-- Kolom Navigasi Lembaga --}}
-            <div class="md:col-span-3 space-y-3">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-sand">Lembaga</h2>
-                <nav aria-label="Navigasi lembaga footer" class="flex flex-col gap-2.5 text-sm">
-                    <a href="{{ route('home') }}" class="text-white/85 hover:text-white hover:underline">Beranda</a>
-                    <a href="{{ route('organization.index') }}" class="text-white/85 hover:text-white hover:underline">Struktur Organisasi</a>
-                    <a href="{{ route('partners.index') }}" class="text-white/85 hover:text-white hover:underline">Mitra Kerja Sama</a>
-                    <a href="{{ route('contact.create') }}" class="text-white/85 hover:text-white hover:underline">Kontak &amp; Kolaborasi</a>
-                </nav>
-            </div>
-
-            {{-- Kolom Konten & Layanan --}}
-            <div class="md:col-span-4 space-y-3">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-sand">Konten &amp; Informasi</h2>
-                <nav aria-label="Navigasi konten footer" class="grid grid-cols-2 gap-2.5 text-sm">
-                    <a href="{{ route('programs.index') }}" class="text-white/85 hover:text-white hover:underline">Program Kerja</a>
-                    <a href="{{ route('infographics.index') }}" class="text-white/85 hover:text-white hover:underline">Infografis</a>
-                    <a href="{{ route('publications.index') }}" class="text-white/85 hover:text-white hover:underline">Publikasi</a>
-                    <a href="{{ route('posts.index') }}" class="text-white/85 hover:text-white hover:underline">Berita</a>
-                    <a href="{{ route('gallery.index') }}" class="text-white/85 hover:text-white hover:underline">Galeri</a>
-                    <a href="{{ route('search') }}" class="text-white/85 hover:text-white hover:underline">Pencarian</a>
-                    <a href="{{ route('privacy') }}" class="text-white/85 hover:text-white hover:underline">Kebijakan Privasi</a>
-                    @foreach ($publishedPages as $staticPage)
-                        <a href="{{ route('pages.show', $staticPage->slug) }}" class="text-white/85 hover:text-white hover:underline">{{ $staticPage->title }}</a>
-                    @endforeach
-                </nav>
+            <div class="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3 lg:col-span-6">
+                <div>
+                    <h2 class="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-sand">Lembaga</h2>
+                    <nav aria-label="Navigasi lembaga footer" class="flex flex-col gap-3">
+                        <a href="{{ route('about.show', 'profil-lembaga') }}" class="text-white/75 hover:text-white">Profil lembaga</a>
+                        <a href="{{ route('organization.index') }}" class="text-white/75 hover:text-white">Struktur organisasi</a>
+                        <a href="{{ route('partners.index') }}" class="text-white/75 hover:text-white">Mitra kerja sama</a>
+                        <a href="{{ route('contact.create') }}" class="text-white/75 hover:text-white">Kontak</a>
+                    </nav>
+                </div>
+                <div>
+                    <h2 class="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-sand">Pengetahuan</h2>
+                    <nav aria-label="Navigasi pengetahuan footer" class="flex flex-col gap-3">
+                        <a href="{{ route('programs.index') }}" class="text-white/75 hover:text-white">Program kerja</a>
+                        <a href="{{ route('posts.index') }}" class="text-white/75 hover:text-white">Warta</a>
+                        <a href="{{ route('infographics.index') }}" class="text-white/75 hover:text-white">Infografis</a>
+                        <a href="{{ route('publications.index') }}" class="text-white/75 hover:text-white">Publikasi</a>
+                    </nav>
+                </div>
+                <div>
+                    <h2 class="mb-4 text-[10px] font-bold uppercase tracking-[0.18em] text-sand">Lainnya</h2>
+                    <nav aria-label="Navigasi tambahan footer" class="flex flex-col gap-3">
+                        <a href="{{ route('gallery.index') }}" class="text-white/75 hover:text-white">Galeri</a>
+                        <a href="{{ route('faq.index') }}" class="text-white/75 hover:text-white">FAQ</a>
+                        <a href="{{ route('search') }}" class="text-white/75 hover:text-white">Pencarian</a>
+                        <a href="{{ route('privacy') }}" class="text-white/75 hover:text-white">Privasi</a>
+                        @foreach ($publishedPages as $staticPage)
+                            <a href="{{ route('pages.show', $staticPage->slug) }}" class="text-white/75 hover:text-white">{{ $staticPage->title }}</a>
+                        @endforeach
+                    </nav>
+                </div>
             </div>
         </div>
 
-        <div class="mt-10 border-t border-white/15 pt-6 text-xs text-white/75">
-            <p>&copy; {{ date('Y') }} {{ $siteName }} ({{ $siteLongName }}). Hak cipta dilindungi.</p>
+        <div class="mt-14 flex flex-col gap-3 border-t border-white/15 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; {{ date('Y') }} {{ $siteName }}. Semua hak dilindungi.</p>
+            <p>Ekologi laut · Pesisir · Pengetahuan terbuka</p>
         </div>
     </div>
 </footer>

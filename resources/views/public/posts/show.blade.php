@@ -8,7 +8,7 @@
 @endphp
 
 <x-layouts.public :title="$post->seo_title ?: $post->title" :description="$post->seo_description ?: $post->excerpt">
-    <article class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <article data-scroll-reveal class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         @if (! empty($isPreview))
             <div class="mb-6 rounded-[4px] border border-sea bg-sand px-4 py-3 text-sm font-semibold text-navy">
                 Mode Pratinjau ({{ $post->status->label() }}) &mdash; Konten ini belum tentu tampil untuk publik.
@@ -23,7 +23,7 @@
             <span class="text-navy">{{ \Illuminate\Support\Str::limit($post->title, 50) }}</span>
         </nav>
 
-        <div class="border border-line bg-white p-6 sm:p-10 rounded-[4px]">
+        <div class="public-card public-detail-panel">
             <header class="max-w-[70ch] space-y-4 border-b border-line pb-6">
                 <div class="flex flex-wrap items-center gap-3 text-sm text-muted">
                     <span class="rounded-[4px] bg-sand px-2.5 py-0.5 text-xs font-semibold text-navy">{{ $post->type->label() }}</span>

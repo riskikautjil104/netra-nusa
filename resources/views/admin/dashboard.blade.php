@@ -1,135 +1,175 @@
 @php
     $tz = \App\Models\Setting::getValue('timezone', 'Asia/Jayapura');
+    $siteName = \App\Models\Setting::getValue('site_name', 'NETRA NUSA');
 @endphp
 
 <x-layouts.admin title="Ringkasan CMS">
     <div class="space-y-8">
-        {{-- Header & Aksi Cepat --}}
-        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-teal">Panel Pengelola Konten</p>
-                <h1 class="mt-1 text-2xl font-bold text-navy sm:text-3xl">Ringkasan Pengelolaan</h1>
-                <p class="mt-1 text-sm text-muted">
-                    Masuk sebagai <strong class="text-navy">{{ $user->name }}</strong> ({{ $user->role->label() }}) &middot; Zona waktu {{ $tz }}
-                </p>
-            </div>
+        {{-- Banner Header & Aksi Cepat --}}
+        <section class="rounded-[6px] border border-navy/20 bg-navy p-6 sm:p-8 text-white">
+            <div class="flex flex-wrap items-start justify-between gap-6">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 rounded-[4px] bg-white/10 px-2.5 py-1 text-xs font-semibold text-sand">
+                        <span>{{ $siteName }} CMS</span>
+                        <span>&middot;</span>
+                        <span>{{ $user->role->label() }}</span>
+                    </div>
+                    <h1 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                        Selamat datang, {{ $user->name }}
+                    </h1>
+                    <p class="text-sm text-white/80">
+                        {{ now()->setTimezone($tz)->format('d M Y, H:i') }} ({{ $tz }})
+                    </p>
+                </div>
 
-            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-                @can('create', \App\Models\Post::class)
-                    <a href="{{ route('admin.posts.create') }}" class="inline-flex items-center rounded-[4px] bg-teal px-3.5 py-2 text-white hover:bg-navy">
-                        + Tulis Berita
-                    </a>
-                @endcan
-                @can('create', \App\Models\MediaAsset::class)
-                    <a href="{{ route('admin.media.create') }}" class="inline-flex items-center rounded-[4px] border border-line bg-white px-3.5 py-2 text-navy hover:border-navy">
-                        + Unggah Media
-                    </a>
-                @endcan
-                @can('create', \App\Models\Program::class)
-                    <a href="{{ route('admin.programs.create') }}" class="inline-flex items-center rounded-[4px] border border-line bg-white px-3.5 py-2 text-navy hover:border-navy">
-                        + Program
-                    </a>
-                @endcan
-                @can('create', \App\Models\Infographic::class)
-                    <a href="{{ route('admin.infographics.create') }}" class="inline-flex items-center rounded-[4px] border border-line bg-white px-3.5 py-2 text-navy hover:border-navy">
-                        + Infografis
-                    </a>
-                @endcan
+                <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                    @can('create', \App\Models\Post::class)
+                        <a href="{{ route('admin.posts.create') }}" class="btn-hover inline-flex items-center gap-1.5 rounded-[4px] bg-teal px-3.5 py-2.5 text-white hover:bg-white hover:text-navy">
+                            <span>+ Tulis Berita</span>
+                        </a>
+                    @endcan
+                    @can('create', \App\Models\MediaAsset::class)
+                        <a href="{{ route('admin.media.create') }}" class="btn-hover inline-flex items-center gap-1.5 rounded-[4px] border border-white/25 bg-white/10 px-3.5 py-2.5 text-white hover:bg-white hover:text-navy">
+                            <span>+ Unggah Media</span>
+                        </a>
+                    @endcan
+                    @can('create', \App\Models\Program::class)
+                        <a href="{{ route('admin.programs.create') }}" class="btn-hover inline-flex items-center gap-1.5 rounded-[4px] border border-white/25 bg-white/10 px-3.5 py-2.5 text-white hover:bg-white hover:text-navy">
+                            <span>+ Program</span>
+                        </a>
+                    @endcan
+                    @can('create', \App\Models\Infographic::class)
+                        <a href="{{ route('admin.infographics.create') }}" class="btn-hover inline-flex items-center gap-1.5 rounded-[4px] border border-white/25 bg-white/10 px-3.5 py-2.5 text-white hover:bg-white hover:text-navy">
+                            <span>+ Infografis</span>
+                        </a>
+                    @endcan
+                </div>
             </div>
-        </div>
+        </section>
 
         {{-- Kartu Statistik Ringkas (berdasarkan hak akses) --}}
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Statistik modul" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @if ($stats['posts_total'] !== null)
-                <a href="{{ route('admin.posts.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Berita &amp; Artikel</span>
-                        <x-admin-icon name="posts" />
+                <a href="{{ route('admin.posts.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Berita &amp; Artikel</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="posts" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['posts_total'] }}</p>
-                    <p class="mt-1 text-xs text-muted">
-                        {{ $stats['posts_published'] }} terbit &middot; {{ $stats['posts_in_review'] }} tinjauan
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['posts_total'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">
+                        {{ $stats['posts_published'] }} terbit &middot; {{ $stats['posts_in_review'] }} tinjauan &middot; {{ number_format($stats['posts_views']) }} dilihat
                     </p>
                 </a>
             @endif
 
             @if ($stats['programs_total'] !== null)
-                <a href="{{ route('admin.programs.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Program Kerja</span>
-                        <x-admin-icon name="programs" />
+                <a href="{{ route('admin.programs.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Program Kerja</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="programs" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['programs_total'] }}</p>
-                    <p class="mt-1 text-xs text-muted">{{ $stats['programs_ongoing'] }} sedang berjalan</p>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['programs_total'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">{{ $stats['programs_ongoing'] }} sedang berjalan</p>
                 </a>
             @endif
 
             @if ($stats['infographics_total'] !== null)
-                <a href="{{ route('admin.infographics.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Infografis</span>
-                        <x-admin-icon name="infographics" />
+                <a href="{{ route('admin.infographics.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Infografis</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="infographics" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['infographics_total'] }}</p>
-                    <p class="mt-1 text-xs text-muted">Visualisasi data bersumber</p>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['infographics_total'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">Visualisasi data bersumber</p>
                 </a>
             @endif
 
             @if ($stats['publications_total'] !== null)
-                <a href="{{ route('admin.publications.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Publikasi</span>
-                        <x-admin-icon name="publications" />
+                <a href="{{ route('admin.publications.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Publikasi</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="publications" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['publications_total'] }}</p>
-                    <p class="mt-1 text-xs text-muted">{{ number_format($stats['publications_downloads']) }} kali diunduh</p>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['publications_total'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">{{ number_format($stats['publications_downloads']) }} kali diunduh</p>
                 </a>
             @endif
 
             @if ($stats['media_total'] !== null)
-                <a href="{{ route('admin.media.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Pustaka Media</span>
-                        <x-admin-icon name="media" />
+                <a href="{{ route('admin.media.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Pustaka Media</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="media" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['media_total'] }}</p>
-                    <p class="mt-1 text-xs text-muted">Foto &amp; dokumen PDF terverifikasi</p>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['media_total'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">Foto &amp; dokumen PDF terverifikasi</p>
                 </a>
             @endif
 
             @if ($stats['partners_approved'] !== null)
-                <a href="{{ route('admin.partners.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Mitra Disetujui</span>
-                        <x-admin-icon name="partners" />
+                <a href="{{ route('admin.partners.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Mitra Disetujui</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="partners" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $stats['partners_approved'] }}</p>
-                    <p class="mt-1 text-xs text-muted">Tampil di halaman publik</p>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['partners_approved'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">Tampil di halaman publik</p>
                 </a>
             @endif
 
             @if ($stats['contacts_unhandled'] !== null)
-                <a href="{{ route('admin.contact-messages.index') }}" class="block border border-line bg-white p-5 rounded-[4px] transition-colors hover:border-teal">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Pesan Belum Ditangani</span>
-                        <x-admin-icon name="contact" />
+                <a href="{{ route('admin.contact-messages.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Pesan Masuk</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="contact" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold {{ $stats['contacts_unhandled'] > 0 ? 'text-teal' : 'text-navy' }}">{{ $stats['contacts_unhandled'] }}</p>
-                    <p class="mt-1 text-xs text-muted">Kotak masuk formulir kontak</p>
+                    <p class="mt-3 text-3xl font-bold {{ $stats['contacts_unhandled'] > 0 ? 'text-teal' : 'text-navy' }}">
+                        {{ $stats['contacts_unhandled'] }}
+                    </p>
+                    <p class="mt-1.5 text-xs text-muted">Belum ditangani</p>
+                </a>
+            @endif
+
+            @if ($stats['faqs_published'] !== null)
+                <a href="{{ route('admin.faqs.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">FAQ Publik</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="faq" />
+                        </span>
+                    </div>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $stats['faqs_published'] }}</p>
+                    <p class="mt-1.5 text-xs text-muted">Pertanyaan terbit di /faq</p>
                 </a>
             @endif
 
             @if ($activeUsersCount !== null)
-                <div class="border border-line bg-white p-5 rounded-[4px]">
-                    <div class="flex items-center justify-between text-muted">
-                        <span class="text-xs font-semibold uppercase tracking-wide">Pengguna Aktif</span>
-                        <x-admin-icon name="audit" />
+                <a href="{{ route('admin.users.index') }}" class="card-hover block rounded-[6px] border border-line bg-white p-5">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-xs font-bold uppercase tracking-wide text-muted">Pengguna Aktif</span>
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-[4px] bg-sand text-navy">
+                            <x-admin-icon name="partners" />
+                        </span>
                     </div>
-                    <p class="mt-2 text-2xl font-bold text-navy">{{ $activeUsersCount }}</p>
-                    <p class="mt-1 text-xs text-muted">Akun pengelola CMS</p>
-                </div>
+                    <p class="mt-3 text-3xl font-bold text-navy">{{ $activeUsersCount }}</p>
+                    <p class="mt-1.5 text-xs text-muted">Kelola akun &amp; peran CMS</p>
+                </a>
             @endif
-        </div>
+        </section>
 
         {{-- Antrean Tinjauan, Tulisan Terbaru, & Pesan Kontak --}}
         @if ($pendingReviewPosts->isNotEmpty() || $recentPosts->isNotEmpty() || $unhandledMessages->isNotEmpty())
@@ -137,8 +177,8 @@
                 @if ($pendingReviewPosts->isNotEmpty() || $recentPosts->isNotEmpty())
                     <div class="{{ $unhandledMessages->isNotEmpty() ? 'lg:col-span-7' : 'lg:col-span-12' }} space-y-6">
                         @if ($pendingReviewPosts->isNotEmpty())
-                            <section class="border border-sea bg-white rounded-[4px]">
-                                <div class="flex items-center justify-between border-b border-line bg-sand/50 px-5 py-3.5">
+                            <section class="overflow-hidden rounded-[6px] border border-sea bg-white">
+                                <div class="flex items-center justify-between border-b border-line bg-sand/60 px-5 py-3.5">
                                     <h2 class="text-sm font-bold text-navy">Menunggu Tinjauan Editor</h2>
                                     <a href="{{ route('admin.posts.index', ['status' => 'in_review']) }}" class="text-xs font-semibold text-teal hover:underline">
                                         Lihat semua &rarr;
@@ -146,12 +186,12 @@
                                 </div>
                                 <ul class="divide-y divide-line text-sm">
                                     @foreach ($pendingReviewPosts as $post)
-                                        <li class="flex items-center justify-between gap-4 px-5 py-3">
+                                        <li class="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-paper/60">
                                             <div class="min-w-0">
                                                 <p class="font-semibold text-navy truncate">{{ $post->title }}</p>
                                                 <p class="text-xs text-muted">Oleh {{ $post->author?->name }} &middot; {{ $post->type->label() }}</p>
                                             </div>
-                                            <a href="{{ route('admin.posts.edit', $post) }}" class="shrink-0 rounded-[4px] bg-teal px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy">
+                                            <a href="{{ route('admin.posts.edit', $post) }}" class="btn-hover shrink-0 rounded-[4px] bg-teal px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy">
                                                 Tinjau
                                             </a>
                                         </li>
@@ -161,7 +201,7 @@
                         @endif
 
                         @if ($recentPosts->isNotEmpty())
-                            <section class="border border-line bg-white rounded-[4px]">
+                            <section class="overflow-hidden rounded-[6px] border border-line bg-white">
                                 <div class="flex items-center justify-between border-b border-line px-5 py-3.5">
                                     <h2 class="text-base font-bold text-navy">Tulisan Terbaru</h2>
                                     <a href="{{ route('admin.posts.index') }}" class="text-xs font-semibold text-teal hover:underline">
@@ -170,16 +210,19 @@
                                 </div>
                                 <ul class="divide-y divide-line text-sm">
                                     @foreach ($recentPosts as $post)
-                                        <li class="flex items-center justify-between gap-4 px-5 py-3">
-                                            <div class="min-w-0">
-                                                <a href="{{ route('admin.posts.edit', $post) }}" class="font-semibold text-navy hover:text-teal hover:underline block truncate">
+                                        <li class="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-paper/60">
+                                            <div class="min-w-0 space-y-1">
+                                                <a href="{{ route('admin.posts.edit', $post) }}" class="block truncate font-semibold text-navy hover:text-teal hover:underline">
                                                     {{ $post->title }}
                                                 </a>
-                                                <p class="text-xs text-muted">
-                                                    {{ $post->status->label() }} &middot; {{ $post->type->label() }} &middot; {{ $post->updated_at?->setTimezone($tz)->format('d M Y') }}
-                                                </p>
+                                                <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                                    <span class="rounded-[4px] bg-sand px-2 py-0.5 text-[11px] font-semibold text-navy">{{ $post->status->label() }}</span>
+                                                    <span>{{ $post->type->label() }}</span>
+                                                    <span>&middot;</span>
+                                                    <span>{{ $post->updated_at?->setTimezone($tz)->format('d M Y') }}</span>
+                                                </div>
                                             </div>
-                                            <a href="{{ route('admin.posts.preview', $post) }}" target="_blank" rel="noopener" class="shrink-0 text-xs font-semibold text-muted hover:text-navy">
+                                            <a href="{{ route('admin.posts.preview', $post) }}" target="_blank" rel="noopener" class="shrink-0 rounded-[4px] border border-line bg-paper px-2.5 py-1 text-xs font-semibold text-navy hover:border-navy">
                                                 Pratinjau
                                             </a>
                                         </li>
@@ -191,7 +234,7 @@
                 @endif
 
                 @if ($unhandledMessages->isNotEmpty())
-                    <section class="{{ ($pendingReviewPosts->isNotEmpty() || $recentPosts->isNotEmpty()) ? 'lg:col-span-5' : 'lg:col-span-12' }} border border-line bg-white rounded-[4px]">
+                    <section class="{{ ($pendingReviewPosts->isNotEmpty() || $recentPosts->isNotEmpty()) ? 'lg:col-span-5' : 'lg:col-span-12' }} overflow-hidden rounded-[6px] border border-line bg-white">
                         <div class="flex items-center justify-between border-b border-line px-5 py-3.5">
                             <h2 class="text-base font-bold text-navy">Pesan Kontak Terbaru</h2>
                             <a href="{{ route('admin.contact-messages.index') }}" class="text-xs font-semibold text-teal hover:underline">
@@ -200,12 +243,12 @@
                         </div>
                         <ul class="divide-y divide-line text-sm">
                             @foreach ($unhandledMessages as $msg)
-                                <li class="px-5 py-3.5 space-y-1">
+                                <li class="px-5 py-3.5 space-y-1.5 hover:bg-paper/60">
                                     <div class="flex items-center justify-between gap-2">
                                         <p class="font-semibold text-navy">{{ $msg->name }}</p>
                                         <span class="rounded-[4px] bg-sand px-2 py-0.5 text-[11px] font-semibold text-navy">{{ $msg->topic }}</span>
                                     </div>
-                                    <p class="text-xs text-muted">{{ \Illuminate\Support\Str::limit($msg->message, 90) }}</p>
+                                    <p class="text-xs leading-relaxed text-muted">{{ \Illuminate\Support\Str::limit($msg->message, 90) }}</p>
                                 </li>
                             @endforeach
                         </ul>
@@ -216,7 +259,7 @@
 
         {{-- Aktivitas Audit Terbaru --}}
         @can('viewAny', \App\Models\AuditLog::class)
-            <section class="border border-line bg-white rounded-[4px]">
+            <section class="overflow-hidden rounded-[6px] border border-line bg-white">
                 <div class="flex items-center justify-between border-b border-line px-5 py-4">
                     <h2 class="text-base font-bold text-navy">Aktivitas Audit Terbaru</h2>
                     <a href="{{ route('admin.audit-logs.index') }}" class="text-sm font-semibold text-teal hover:underline">
@@ -239,11 +282,15 @@
                             </thead>
                             <tbody class="divide-y divide-line">
                                 @foreach ($recentLogs as $log)
-                                    <tr>
+                                    <tr class="hover:bg-paper/60">
                                         <td class="whitespace-nowrap px-5 py-3 text-muted">
                                             {{ $log->created_at?->setTimezone($tz)->format('d M Y H:i') }}
                                         </td>
-                                        <td class="px-5 py-3 font-medium text-navy">{{ $log->action }}</td>
+                                        <td class="px-5 py-3">
+                                            <span class="rounded-[4px] bg-paper px-2 py-0.5 text-xs font-semibold text-navy border border-line">
+                                                {{ $log->action }}
+                                            </span>
+                                        </td>
                                         <td class="px-5 py-3 text-ink">{{ $log->user?->email ?? 'Sistem / Tamu' }}</td>
                                         <td class="px-5 py-3 text-muted">{{ $log->ip_address ?? '-' }}</td>
                                     </tr>

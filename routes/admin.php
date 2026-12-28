@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\InfographicController;
 use App\Http\Controllers\Admin\MediaAssetController;
 use App\Http\Controllers\Admin\OrganizationController;
@@ -15,9 +16,11 @@ use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\PublicationController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::resource('users', UserController::class)->except(['show', 'destroy']);
 Route::get('/audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
 Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
@@ -42,6 +45,7 @@ Route::resource('infographics', InfographicController::class)->except(['show']);
 Route::resource('publications', PublicationController::class)->except(['show']);
 Route::resource('partners', PartnerController::class)->except(['show']);
 Route::resource('about', AboutSectionController::class)->except(['show']);
+Route::resource('faqs', FaqController::class)->except(['show']);
 
 Route::get('/contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
 Route::post('/contact-messages/{contactMessage}/handle', [ContactMessageController::class, 'markHandled'])->name('contact-messages.handle');

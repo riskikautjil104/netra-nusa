@@ -6,6 +6,7 @@ use App\Models\AboutSection;
 use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\ContactMessage;
+use App\Models\Faq;
 use App\Models\Infographic;
 use App\Models\MediaAsset;
 use App\Models\OrganizationMembership;
@@ -25,6 +26,7 @@ use App\Policies\AboutSectionPolicy;
 use App\Policies\AuditLogPolicy;
 use App\Policies\CategoryPolicy;
 use App\Policies\ContactMessagePolicy;
+use App\Policies\FaqPolicy;
 use App\Policies\InfographicPolicy;
 use App\Policies\MediaAssetPolicy;
 use App\Policies\OrganizationPolicy;
@@ -74,6 +76,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Partner::class, PartnerPolicy::class);
         Gate::policy(AboutSection::class, AboutSectionPolicy::class);
         Gate::policy(ContactMessage::class, ContactMessagePolicy::class);
+        Gate::policy(Faq::class, FaqPolicy::class);
 
         Password::defaults(function () {
             $rule = Password::min(12)

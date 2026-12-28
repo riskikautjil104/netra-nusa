@@ -3,18 +3,18 @@
 @endphp
 
 <x-layouts.public title="Berita dan Artikel">
-    <section class="w-full border-b border-line bg-white">
-        <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
-            <header class="max-w-[70ch] space-y-2">
-                <p class="text-xs font-bold uppercase tracking-wider text-teal">Warta &amp; Catatan Lapangan</p>
-                <h1 class="text-3xl font-bold text-navy sm:text-4xl">Berita dan Artikel</h1>
-                <p class="text-base leading-relaxed text-muted">
+    <section class="public-page-band border-b border-line">
+        <div class="public-page-header mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
+            <header class="public-page-heading space-y-2">
+                <p class="public-page-kicker">Warta &amp; Catatan Lapangan</p>
+                <h1 class="public-page-title">Berita dan Artikel</h1>
+                <p class="public-page-description">
                     Liputan kegiatan, catatan lapangan, siaran pers, dan artikel edukasi ekologi laut.
                 </p>
             </header>
 
             @if ($categories->isNotEmpty())
-                <nav aria-label="Saring kategori" class="flex flex-wrap gap-2 text-sm">
+                <nav aria-label="Saring kategori" class="public-filter text-sm">
                     <a
                         href="{{ route('posts.index') }}"
                         class="rounded-[4px] border px-3.5 py-1.5 font-semibold transition-colors {{ request('kategori') ? 'border-line bg-paper text-navy hover:border-navy' : 'border-navy bg-navy text-white' }}"
@@ -34,7 +34,7 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         @if ($posts->isEmpty())
             <div class="border border-line bg-white p-8 rounded-[4px]">
                 <p class="text-sm text-muted">Belum ada berita yang diterbitkan.</p>
@@ -46,7 +46,7 @@
                         $featured = $post->featuredMedia;
                         $showFeatured = $featured && $featured->isImage() && $featured->consent_status->allowsPublicDisplay();
                     @endphp
-                    <article class="card-hover group border border-line bg-white rounded-[4px] overflow-hidden flex flex-col justify-between">
+                    <article data-scroll-reveal class="public-card card-hover group overflow-hidden flex flex-col justify-between">
                         <div>
                             <a href="{{ route('posts.show', $post->slug) }}" class="block aspect-[16/10] w-full border-b border-line bg-sand/40 overflow-hidden">
                                 @if ($showFeatured)

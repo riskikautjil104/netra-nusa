@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutSection;
+use App\Models\Faq;
 use App\Models\Infographic;
 use App\Models\Post;
 use App\Models\Program;
@@ -22,6 +23,7 @@ class SearchController extends Controller
         $infographics = collect();
         $publications = collect();
         $aboutSections = collect();
+        $faqs = collect();
 
         if ($queryText !== '' && mb_strlen($queryText) >= 2) {
             $escaped = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $queryText);
@@ -74,13 +76,23 @@ class SearchController extends Controller
                 ))
                 ->take(10)
                 ->values();
+
+            $faqs = Faq::query()
+                ->published()
+                ->where(function ($q) use ($pattern): void {
+                    $q->where('question', 'like', $pattern)
+                        ->orWhere('answer', 'like', $pattern);
+                })
+                ->limit(10)
+                ->get();
         }
 
         $totalResults = $posts->count()
             + $programs->count()
             + $infographics->count()
             + $publications->count()
-            + $aboutSections->count();
+            + $aboutSections->count()
+            + $faqs->count();
 
         return view('public.search.index', [
             'q' => $queryText,
@@ -90,6 +102,7 @@ class SearchController extends Controller
             'infographics' => $infographics,
             'publications' => $publications,
             'aboutSections' => $aboutSections,
+            'faqs' => $faqs,
         ]);
     }
 }

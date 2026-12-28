@@ -8,6 +8,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\ContactMessage;
+use App\Models\Faq;
 use App\Models\Infographic;
 use App\Models\MediaAsset;
 use App\Models\Partner;
@@ -36,6 +37,7 @@ class DashboardController extends Controller
         $canViewPublications = $user->can('viewAny', Publication::class);
         $canViewPartners = $user->can('viewAny', Partner::class);
         $canViewContacts = $user->can('viewAny', ContactMessage::class);
+        $canViewFaqs = $user->can('viewAny', Faq::class);
         $canViewAuditLogs = $user->can('viewAny', AuditLog::class);
 
         $mediaQuery = MediaAsset::query();
@@ -47,6 +49,7 @@ class DashboardController extends Controller
             'posts_total' => $canViewPosts ? (clone $postsQuery)->count() : null,
             'posts_published' => $canViewPosts ? (clone $postsQuery)->where('status', ContentStatus::Published)->count() : null,
             'posts_in_review' => $canViewPosts ? (clone $postsQuery)->where('status', ContentStatus::InReview)->count() : null,
+            'posts_views' => $canViewPosts ? (int) (clone $postsQuery)->sum('views_count') : null,
             'media_total' => $canViewMedia ? $mediaQuery->count() : null,
             'programs_total' => $canViewPrograms ? Program::query()->count() : null,
             'programs_ongoing' => $canViewPrograms ? Program::query()->where('status', ProgramStatus::Ongoing)->count() : null,
@@ -55,6 +58,7 @@ class DashboardController extends Controller
             'publications_downloads' => $canViewPublications ? (int) Publication::query()->sum('download_count') : null,
             'partners_approved' => $canViewPartners ? Partner::query()->approved()->count() : null,
             'contacts_unhandled' => $canViewContacts ? ContactMessage::query()->whereNull('handled_at')->count() : null,
+            'faqs_published' => $canViewFaqs ? Faq::query()->published()->count() : null,
         ];
 
         $recentPosts = $canViewPosts

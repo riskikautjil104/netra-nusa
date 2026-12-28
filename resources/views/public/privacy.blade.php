@@ -5,9 +5,10 @@
 @endphp
 
 <x-layouts.public title="Kebijakan Privasi">
-    <article class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
-        <header class="max-w-[70ch] border-b border-line pb-4">
-            <h1 class="text-3xl font-bold text-navy">Kebijakan Privasi</h1>
+    <article data-scroll-reveal class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
+        <header class="public-page-heading max-w-[70ch] border-b border-line pb-4">
+            <p class="public-page-kicker">Kepercayaan &amp; Transparansi</p>
+            <h1 class="public-page-title">Kebijakan Privasi</h1>
             <p class="mt-2 text-sm text-muted">{{ $siteName }} &mdash; {{ $siteLongName }}</p>
         </header>
 

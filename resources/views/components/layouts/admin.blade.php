@@ -26,9 +26,11 @@
             ['label' => 'Tentang Lembaga', 'icon' => 'about', 'route' => 'admin.about.index', 'active' => request()->routeIs('admin.about.*'), 'show' => $user?->can('viewAny', \App\Models\AboutSection::class)],
             ['label' => 'Struktur Organisasi', 'icon' => 'organization', 'route' => 'admin.organization.index', 'active' => request()->routeIs('admin.organization.*'), 'show' => $user?->can('viewAny', \App\Models\OrganizationPeriod::class)],
             ['label' => 'Mitra', 'icon' => 'partners', 'route' => 'admin.partners.index', 'active' => request()->routeIs('admin.partners.*'), 'show' => $user?->can('viewAny', \App\Models\Partner::class)],
+            ['label' => 'FAQ', 'icon' => 'faq', 'route' => 'admin.faqs.index', 'active' => request()->routeIs('admin.faqs.*'), 'show' => $user?->can('viewAny', \App\Models\Faq::class)],
             ['label' => 'Pesan Kontak', 'icon' => 'contact', 'route' => 'admin.contact-messages.index', 'active' => request()->routeIs('admin.contact-messages.*'), 'show' => $user?->can('viewAny', \App\Models\ContactMessage::class)],
         ],
         'Sistem' => [
+            ['label' => 'Pengelola Akun', 'icon' => 'partners', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'show' => $user?->can('viewAny', \App\Models\User::class)],
             ['label' => 'Log Audit', 'icon' => 'audit', 'route' => 'admin.audit-logs.index', 'active' => request()->routeIs('admin.audit-logs.*'), 'show' => $user?->can('viewAny', \App\Models\AuditLog::class)],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.settings.edit', 'active' => request()->routeIs('admin.settings.*'), 'show' => $user?->can('viewAny', \App\Models\Setting::class)],
         ],
@@ -146,11 +148,7 @@
 
             <main class="flex-1 px-4 py-8 sm:px-8">
                 <div class="mx-auto max-w-[1100px]">
-                    @if (session('status'))
-                        <div class="mb-6 rounded-[4px] border border-sea bg-white px-4 py-3 text-sm text-navy" role="status">
-                            {{ session('status') }}
-                        </div>
-                    @endif
+                    <x-admin-toast />
 
                     {{ $slot }}
                 </div>

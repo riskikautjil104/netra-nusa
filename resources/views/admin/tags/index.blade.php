@@ -1,8 +1,10 @@
 <x-layouts.admin title="Tag Berita">
-    <div class="grid gap-8 md:grid-cols-12">
+    <div class="grid gap-8 md:grid-cols-12 items-start">
         <div class="md:col-span-7 space-y-4">
-            <h1 class="text-2xl font-bold text-navy">Tag Berita</h1>
-            <div class="border border-line bg-white rounded-[4px]">
+            <div class="border-b border-line pb-3">
+                <h1 class="text-2xl font-bold text-navy">Tag Berita</h1>
+            </div>
+            <div class="overflow-hidden rounded-[6px] border border-line bg-white">
                 @if ($tags->isEmpty())
                     <p class="px-5 py-6 text-sm text-muted">Belum ada tag.</p>
                 @else
@@ -17,7 +19,7 @@
                         </thead>
                         <tbody class="divide-y divide-line">
                             @foreach ($tags as $tag)
-                                <tr>
+                                <tr class="hover:bg-paper/60">
                                     <td class="px-5 py-3 font-semibold text-navy">{{ $tag->name }}</td>
                                     <td class="px-5 py-3 text-muted">{{ $tag->slug }}</td>
                                     <td class="px-5 py-3 text-muted">{{ $tag->posts_count }}</td>
@@ -40,7 +42,7 @@
 
         @can('create', \App\Models\Tag::class)
             <div class="md:col-span-5">
-                <form method="POST" action="{{ route('admin.tags.store') }}" class="space-y-4 border border-line bg-white p-6 rounded-[4px]">
+                <form method="POST" action="{{ route('admin.tags.store') }}" class="space-y-4 rounded-[6px] border border-line bg-white p-6">
                     @csrf
                     <h2 class="text-lg font-bold text-navy">Tambah Tag</h2>
                     <x-form-field name="name" label="Nama tag" required />

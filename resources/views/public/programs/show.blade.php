@@ -5,7 +5,7 @@
 @endphp
 
 <x-layouts.public :title="$program->title" :description="$program->summary">
-    <article class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <article data-scroll-reveal class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         <header class="max-w-[70ch] space-y-4 border-b border-line pb-6">
             <div class="flex flex-wrap items-center gap-3 text-sm text-muted">
                 <span class="font-semibold text-navy">{{ $program->isDefaultContent() ? 'Fokus Kerja' : $program->status->label() }}</span>
@@ -44,7 +44,7 @@
         @endif
 
         @if ($program->objectives)
-            <section class="mt-8 max-w-[70ch] border-l-2 border-sea pl-4 space-y-1">
+            <section data-scroll-reveal class="mt-8 max-w-[70ch] border-l-2 border-sea pl-4 space-y-1">
                 <h2 class="text-base font-bold text-navy">Tujuan Program</h2>
                 <p class="text-base leading-relaxed text-ink whitespace-pre-line">{{ $program->objectives }}</p>
             </section>

@@ -3,18 +3,18 @@
 @endphp
 
 <x-layouts.public :title="$section->title">
-    <section class="w-full border-b border-line bg-white">
-        <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
-            <header class="max-w-[70ch] space-y-2">
-                <p class="text-xs font-bold uppercase tracking-wider text-teal">Tentang Kami</p>
-                <h1 class="text-3xl font-bold leading-tight text-navy sm:text-4xl">{{ $section->title }}</h1>
+    <section class="public-page-band border-b border-line">
+        <div class="public-page-header mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+            <header class="public-page-heading space-y-2">
+                <p class="public-page-kicker">Tentang Kami</p>
+                <h1 class="public-page-title">{{ $section->title }}</h1>
             </header>
         </div>
     </section>
 
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         <div class="grid gap-8 md:grid-cols-12 items-start">
-            <aside class="md:col-span-3 md:sticky md:top-24 border border-line bg-white p-4 rounded-[4px]">
+            <aside data-scroll-reveal class="public-card md:col-span-3 md:sticky md:top-24 p-4">
                 <p class="px-2 pb-2 text-xs font-bold uppercase tracking-wide text-muted">Navigasi Tentang Kami</p>
                 <nav aria-label="Navigasi Tentang Kami" class="space-y-1 text-sm">
                     @foreach ($allSections as $item)
@@ -35,7 +35,7 @@
                 </nav>
             </aside>
 
-            <article class="md:col-span-9 border border-line bg-white p-6 sm:p-10 rounded-[4px]">
+            <article data-scroll-reveal class="public-card md:col-span-9 p-6 sm:p-10">
                 <div class="rte-content max-w-[70ch] text-base leading-[1.7] text-ink sm:text-[18px]">
                     {!! $safeBody !!}
                 </div>

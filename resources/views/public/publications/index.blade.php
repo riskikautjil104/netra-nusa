@@ -1,15 +1,15 @@
 <x-layouts.public title="Publikasi dan Dokumen">
-    <section class="w-full border-b border-line bg-white">
-        <div class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
-            <header class="max-w-[70ch] space-y-2">
-                <p class="text-xs font-bold uppercase tracking-wider text-teal">Pusat Dokumen Terbuka</p>
-                <h1 class="text-3xl font-bold text-navy sm:text-4xl">Publikasi dan Dokumen</h1>
-                <p class="text-base leading-relaxed text-muted">
+    <section class="public-page-band border-b border-line">
+        <div class="public-page-header mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-6">
+            <header class="public-page-heading space-y-2">
+                <p class="public-page-kicker">Pusat Dokumen Terbuka</p>
+                <h1 class="public-page-title">Publikasi dan Dokumen</h1>
+                <p class="public-page-description">
                     Laporan kegiatan, hasil kajian, policy brief, dan panduan lapangan yang dapat diunduh secara terbuka untuk riset dan edukasi.
                 </p>
             </header>
 
-            <nav aria-label="Saring jenis publikasi" class="flex flex-wrap gap-2 text-sm">
+            <nav aria-label="Saring jenis publikasi" class="public-filter text-sm">
                 <a
                     href="{{ route('publications.index') }}"
                     class="rounded-[4px] border px-3.5 py-1.5 font-semibold transition-colors {{ request('jenis') ? 'border-line bg-paper text-navy hover:border-navy' : 'border-navy bg-navy text-white' }}"
@@ -28,7 +28,7 @@
         </div>
     </section>
 
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         @if ($publications->isEmpty())
             <div class="border border-line bg-white p-8 rounded-[4px]">
                 <p class="text-sm text-muted">Belum ada publikasi pada kategori ini.</p>
@@ -40,7 +40,7 @@
                         $cover = $item->coverMedia;
                         $showCover = $cover && $cover->isImage() && $cover->consent_status->allowsPublicDisplay();
                     @endphp
-                    <article class="card-hover group border border-line bg-white rounded-[4px] overflow-hidden flex flex-col justify-between">
+                    <article data-scroll-reveal class="public-card card-hover group overflow-hidden flex flex-col justify-between">
                         <div>
                             <a href="{{ route('publications.show', $item->slug) }}" class="block aspect-[16/10] w-full border-b border-line bg-sand/40 overflow-hidden">
                                 @if ($showCover)

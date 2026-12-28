@@ -3,10 +3,11 @@
 @endphp
 
 <x-layouts.public title="Kontak dan Kolaborasi" description="Hubungi NETRA NUSA untuk pertanyaan, kerja sama, permintaan data, atau liputan media.">
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         <div class="grid gap-10 md:grid-cols-12 items-start">
-            <div class="md:col-span-5 space-y-4">
-                <h1 class="text-3xl font-bold text-navy">Kontak dan Kolaborasi</h1>
+            <div data-scroll-reveal class="md:col-span-5 space-y-4">
+                <p class="public-page-kicker">Pintu Kolaborasi</p>
+                <h1 class="public-page-title">Kontak dan Kolaborasi</h1>
                 <p class="text-base leading-relaxed text-ink">
                     Gunakan formulir di samping untuk pertanyaan umum, tawaran kerja sama, permintaan publikasi atau data, serta wawancara media.
                 </p>
@@ -26,7 +27,7 @@
                 </div>
             </div>
 
-            <div class="md:col-span-7 border border-line bg-white p-6 sm:p-8 rounded-[4px]">
+            <div data-scroll-reveal class="public-card public-form-panel md:col-span-7 p-6 sm:p-8">
                 @if (session('status'))
                     <div class="mb-6 rounded-[4px] border border-sea bg-paper px-4 py-3 text-sm text-navy" role="status">
                         {{ session('status') }}

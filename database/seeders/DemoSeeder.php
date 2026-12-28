@@ -9,6 +9,7 @@ use App\Enums\ProgramStatus;
 use App\Enums\UserRole;
 use App\Models\AboutSection;
 use App\Models\Category;
+use App\Models\Faq;
 use App\Models\Infographic;
 use App\Models\MediaAsset;
 use App\Models\OrganizationMembership;
@@ -79,6 +80,7 @@ class DemoSeeder extends Seeder
         $this->seedInfographics($author, $mascotPoses, $mascotWalk);
         $this->seedPublications($author, $samplePdf, $mascotWalk);
         $this->seedPartners($mascotWalk, $mascotPoses);
+        $this->seedFaqs();
     }
 
     private function seedImageFromPublic(
@@ -539,6 +541,48 @@ class DemoSeeder extends Seeder
                     'description' => $item['description'],
                     'approved_at' => now(),
                     'sort_order' => $item['sort_order'],
+                ]
+            );
+        }
+    }
+
+    private function seedFaqs(): void
+    {
+        $faqs = [
+            [
+                'question' => 'Apa fokus kerja utama NETRA NUSA? (Simulasi)',
+                'category' => 'Umum',
+                'sort_order' => 1,
+                'answer' => '<p>NETRA NUSA berfokus pada dokumentasi ekologi laut, pemantauan padang lamun dan terumbu karang, serta penyediaan publikasi kajian yang terbuka bagi publik.</p>',
+            ],
+            [
+                'question' => 'Bagaimana cara mengakses atau mengunduh dokumen publikasi? (Simulasi)',
+                'category' => 'Data & Publikasi',
+                'sort_order' => 2,
+                'answer' => '<p>Seluruh laporan tahunan, kajian, dan panduan yang telah disahkan dapat dibuka melalui menu <strong>Publikasi</strong> dan diunduh langsung dalam format PDF sesuai lisensi yang tercantum.</p>',
+            ],
+            [
+                'question' => 'Apakah komunitas pesisir atau peneliti dapat mengajukan kerja sama? (Simulasi)',
+                'category' => 'Kolaborasi',
+                'sort_order' => 3,
+                'answer' => '<p>Ya. Komunitas, akademisi, dan lembaga mitra dapat menghubungi kami melalui halaman <strong>Kontak</strong> dengan memilih topik <em>Kolaborasi &amp; Kemitraan</em>.</p>',
+            ],
+            [
+                'question' => 'Mengapa lokasi presisi habitat tertentu tidak ditampilkan? (Simulasi)',
+                'category' => 'Data & Publikasi',
+                'sort_order' => 4,
+                'answer' => '<p>Untuk melindungi spesies dan habitat pesisir yang rentan dari gangguan atau eksploitasi, informasi lokasi pada publikasi umum disajikan pada tingkat wilayah yang aman.</p>',
+            ],
+        ];
+
+        foreach ($faqs as $item) {
+            Faq::query()->firstOrCreate(
+                ['question' => $item['question']],
+                [
+                    'answer' => $item['answer'],
+                    'category' => $item['category'],
+                    'sort_order' => $item['sort_order'],
+                    'is_published' => true,
                 ]
             );
         }

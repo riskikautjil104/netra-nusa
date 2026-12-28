@@ -1,7 +1,8 @@
 <x-layouts.public title="Pencarian Konten">
-    <section class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-8">
-        <header class="border-b border-line pb-6 space-y-4">
-            <h1 class="text-3xl font-bold text-navy">Pencarian Konten</h1>
+    <section class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6 space-y-8">
+        <header data-scroll-reveal class="public-page-heading border-b border-line pb-6 space-y-4">
+            <p class="public-page-kicker">Arsip Pengetahuan</p>
+            <h1 class="public-page-title">Pencarian Konten</h1>
             <form method="GET" action="{{ route('search') }}" class="flex flex-wrap gap-3 max-w-[600px]">
                 <label for="q" class="sr-only">Kata kunci pencarian</label>
                 <input
@@ -25,11 +26,11 @@
 
             <div class="space-y-8">
                 @if ($posts->isNotEmpty())
-                    <section class="space-y-3">
-                        <h2 class="text-xl font-bold text-navy">Berita dan Artikel</h2>
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Berita dan Artikel</h2>
                         <ul class="divide-y divide-line border-y border-line">
                             @foreach ($posts as $post)
-                                <li class="py-3">
+                                <li class="public-list-row py-3">
                                     <a href="{{ route('posts.show', $post->slug) }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $post->title }}</a>
                                     @if ($post->excerpt)
                                         <p class="mt-1 text-sm text-muted">{{ $post->excerpt }}</p>
@@ -41,11 +42,11 @@
                 @endif
 
                 @if ($programs->isNotEmpty())
-                    <section class="space-y-3">
-                        <h2 class="text-xl font-bold text-navy">Program Kerja</h2>
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Program Kerja</h2>
                         <ul class="divide-y divide-line border-y border-line">
                             @foreach ($programs as $program)
-                                <li class="py-3">
+                                <li class="public-list-row py-3">
                                     <a href="{{ route('programs.show', $program->slug) }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $program->title }}</a>
                                     <p class="mt-1 text-sm text-muted">{{ $program->summary }}</p>
                                 </li>
@@ -55,11 +56,11 @@
                 @endif
 
                 @if ($infographics->isNotEmpty())
-                    <section class="space-y-3">
-                        <h2 class="text-xl font-bold text-navy">Infografis</h2>
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Infografis</h2>
                         <ul class="divide-y divide-line border-y border-line">
                             @foreach ($infographics as $item)
-                                <li class="py-3">
+                                <li class="public-list-row py-3">
                                     <a href="{{ route('infographics.show', $item->slug) }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $item->title }}</a>
                                 </li>
                             @endforeach
@@ -68,11 +69,11 @@
                 @endif
 
                 @if ($publications->isNotEmpty())
-                    <section class="space-y-3">
-                        <h2 class="text-xl font-bold text-navy">Publikasi</h2>
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Publikasi</h2>
                         <ul class="divide-y divide-line border-y border-line">
                             @foreach ($publications as $item)
-                                <li class="py-3">
+                                <li class="public-list-row py-3">
                                     <a href="{{ route('publications.show', $item->slug) }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $item->title }}</a>
                                 </li>
                             @endforeach
@@ -81,12 +82,25 @@
                 @endif
 
                 @if ($aboutSections->isNotEmpty())
-                    <section class="space-y-3">
-                        <h2 class="text-xl font-bold text-navy">Tentang Lembaga</h2>
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Tentang Lembaga</h2>
                         <ul class="divide-y divide-line border-y border-line">
                             @foreach ($aboutSections as $section)
-                                <li class="py-3">
+                                <li class="public-list-row py-3">
                                     <a href="{{ route('about.show', $section->slug) }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $section->title }}</a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </section>
+                @endif
+
+                @if ($faqs->isNotEmpty())
+                    <section data-scroll-reveal class="space-y-3">
+                        <h2 class="public-section-title text-xl font-bold text-navy">Pertanyaan Umum (FAQ)</h2>
+                        <ul class="divide-y divide-line border-y border-line">
+                            @foreach ($faqs as $faq)
+                                <li class="public-list-row py-3">
+                                    <a href="{{ route('faq.index') }}" class="font-semibold text-navy hover:text-teal hover:underline">{{ $faq->question }}</a>
                                 </li>
                             @endforeach
                         </ul>

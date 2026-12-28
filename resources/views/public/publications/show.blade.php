@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.public :title="$publication->title" :description="$publication->summary">
-    <article class="mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
+    <article data-scroll-reveal class="public-page-content mx-auto max-w-[1180px] px-4 py-10 sm:px-6">
         <div class="grid gap-8 md:grid-cols-12 items-start">
             <div class="{{ $showCover ? 'md:col-span-8' : 'md:col-span-12' }} space-y-6">
                 <header class="space-y-3 border-b border-line pb-6">
@@ -60,7 +60,7 @@
             </div>
 
             @if ($showCover)
-                <figure class="md:col-span-4">
+                <figure data-scroll-reveal class="public-card md:col-span-4 overflow-hidden p-3">
                     <img
                         src="{{ route('media.show', $cover) }}"
                         alt="{{ $cover->alt_text }}"
