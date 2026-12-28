@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Models\AboutSection;
+use App\Models\Banner;
 use App\Models\Infographic;
 use App\Models\OrganizationPeriod;
 use App\Models\Partner;
@@ -20,6 +21,7 @@ class HomeController extends Controller
         $aboutSections = AboutSection::publicSections()->keyBy('slug');
 
         return view('public.home', [
+            'banner' => Banner::query()->active()->with('media')->first(),
             'aboutHistory' => $aboutSections->get('sejarah'),
             'aboutVisionMission' => $aboutSections->get('visi-misi'),
             'recentPosts' => Post::query()

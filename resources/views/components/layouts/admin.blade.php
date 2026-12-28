@@ -30,6 +30,7 @@
             ['label' => 'Pesan Kontak', 'icon' => 'contact', 'route' => 'admin.contact-messages.index', 'active' => request()->routeIs('admin.contact-messages.*'), 'show' => $user?->can('viewAny', \App\Models\ContactMessage::class)],
         ],
         'Sistem' => [
+            ['label' => 'Banner Beranda', 'icon' => 'media', 'route' => 'admin.banners.index', 'active' => request()->routeIs('admin.banners.*'), 'show' => $user?->can('viewAny', \App\Models\Banner::class)],
             ['label' => 'Pengelola Akun', 'icon' => 'partners', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'show' => $user?->can('viewAny', \App\Models\User::class)],
             ['label' => 'Log Audit', 'icon' => 'audit', 'route' => 'admin.audit-logs.index', 'active' => request()->routeIs('admin.audit-logs.*'), 'show' => $user?->can('viewAny', \App\Models\AuditLog::class)],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.settings.edit', 'active' => request()->routeIs('admin.settings.*'), 'show' => $user?->can('viewAny', \App\Models\Setting::class)],

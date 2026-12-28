@@ -2,25 +2,41 @@
     $siteName = \App\Models\Setting::getValue('site_name', 'NETRA NUSA');
     $siteLongName = \App\Models\Setting::getValue('site_long_name', 'Network Ekologi Lautra Nusa');
     $tz = \App\Models\Setting::getValue('timezone', 'Asia/Jayapura');
+
+    $bannerImageUrl = ($banner && $banner->hasPublicImage())
+        ? route('media.show', $banner->media)
+        : asset('maskot/banner.png');
+    $bannerAlt = ($banner && $banner->hasPublicImage())
+        ? $banner->media->alt_text
+        : '';
 @endphp
 
 <x-layouts.public>
     <section data-no-reveal class="home-hero home-hero--banner border-b border-line">
-        <img src="{{ asset('maskot/banner.png') }}" alt="" aria-hidden="true" class="home-hero__background">
+        <img src="{{ $bannerImageUrl }}" alt="{{ $bannerAlt }}" @if ($bannerAlt === '') aria-hidden="true" @endif class="home-hero__background">
         <div class="home-hero__overlay" aria-hidden="true"></div>
 
         <div class="home-shell relative grid min-h-[510px] items-center py-14 sm:min-h-[580px] sm:py-16 lg:min-h-[640px] lg:py-20">
             <div class="home-hero__copy">
-                <p class="public-eyebrow">{{ $siteLongName }} <span aria-hidden="true">·</span> Ternate, Maluku Utara</p>
+                @if ($banner?->eyebrow)
+                    <p class="public-eyebrow">{{ $banner->eyebrow }}</p>
+                @else
+                    <p class="public-eyebrow">{{ $siteLongName }} <span aria-hidden="true">·</span> Ternate, Maluku Utara</p>
+                @endif
+
                 <h1 class="mt-5 max-w-[12ch] font-heading text-[clamp(2.75rem,6vw,5.5rem)] font-bold leading-[0.94] tracking-[-0.065em] text-navy">
-                    Menjaga laut,<br><em class="font-normal text-teal">menguatkan pesisir.</em>
+                    @if ($banner?->title)
+                        {{ $banner->title }}
+                    @else
+                        Menjaga laut,<br><em class="font-normal text-teal">menguatkan pesisir.</em>
+                    @endif
                 </h1>
                 <p class="mt-6 max-w-[48ch] text-[17px] leading-[1.7] text-ink sm:text-lg">
-                    Kami bekerja di antara ekosistem laut, pengetahuan lokal, dan kebutuhan masyarakat pesisir—dengan dokumentasi yang bisa dibaca, diperiksa, dan dipakai bersama.
+                    {{ $banner?->subtitle ?: 'Kami bekerja di antara ekosistem laut, pengetahuan lokal, dan kebutuhan masyarakat pesisir—dengan dokumentasi yang bisa dibaca, diperiksa, dan dipakai bersama.' }}
                 </p>
                 <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <a href="{{ route('programs.index') }}" class="btn-hover inline-flex items-center gap-3 bg-teal px-4 py-3 text-sm font-bold text-white hover:bg-navy">
-                        Lihat kerja kami <span aria-hidden="true">↗</span>
+                    <a href="{{ $banner?->cta_url ?: route('programs.index') }}" class="btn-hover inline-flex items-center gap-3 bg-teal px-4 py-3 text-sm font-bold text-white hover:bg-navy">
+                        {{ $banner?->cta_label ?: 'Lihat kerja kami' }} <span aria-hidden="true">↗</span>
                     </a>
                     <a href="{{ route('posts.index') }}" class="home-hero__secondary-link inline-flex items-center gap-2 border-b border-navy/40 pb-1 text-sm font-bold text-navy hover:border-teal hover:text-teal">
                         Baca warta lapangan <span aria-hidden="true">→</span>
