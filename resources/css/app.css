@@ -51,6 +51,8 @@
     }
 
     .card-hover:hover,
+    .public-card:hover,
+    .public-card:focus-within,
     .btn-hover:hover,
     .home-note-block:hover,
     .home-featured-story:hover,
@@ -62,6 +64,13 @@
     .home-partner-mark:hover {
         transform: none !important;
         box-shadow: none !important;
+    }
+
+    .public-card:hover::before,
+    .public-card:focus-within::before,
+    .home-person-card:hover::before,
+    .home-person-card:focus-within::before {
+        transform: scaleX(0) !important;
     }
 }
 
@@ -395,17 +404,44 @@
 }
 
 .public-shell .public-card {
+    position: relative;
+    overflow: hidden;
     border: 1px solid var(--color-line);
     border-radius: 0;
-    background: white;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms ease;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 82%, #f8fcfe 100%);
+    box-shadow: 0 2px 5px rgba(11, 79, 138, 0.08), 0 14px 28px -18px rgba(11, 79, 138, 0.32);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 280ms ease;
+}
+
+.public-shell .public-card::before {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-sea), var(--color-sand));
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.public-shell .public-card h2 a,
+.public-shell .public-card h3 a {
+    transition: color 180ms ease;
 }
 
 .public-shell .public-card:hover,
 .public-shell .public-card:focus-within {
     border-color: var(--color-sea);
-    box-shadow: 0 16px 28px -24px rgba(11, 79, 138, 0.55);
-    transform: translateY(-3px);
+    box-shadow: 0 4px 9px rgba(11, 79, 138, 0.1), 0 24px 42px -22px rgba(11, 79, 138, 0.5);
+    transform: translateY(-4px);
+}
+
+.public-shell .public-card:hover::before,
+.public-shell .public-card:focus-within::before {
+    transform: scaleX(1);
 }
 
 .public-shell .public-card__media {
@@ -707,11 +743,11 @@
 
 .public-shell .card-hover {
     border-radius: 0;
-    box-shadow: none;
+    box-shadow: 0 2px 5px rgba(11, 79, 138, 0.08), 0 14px 28px -18px rgba(11, 79, 138, 0.32);
 }
 
 .public-shell .card-hover:hover {
-    box-shadow: 0 16px 28px -24px rgba(11, 79, 138, 0.55);
+    box-shadow: 0 4px 9px rgba(11, 79, 138, 0.1), 0 24px 42px -22px rgba(11, 79, 138, 0.5);
 }
 
 .public-header__utility {
@@ -1081,13 +1117,24 @@
     letter-spacing: 0.1em;
 }
 
-.home-figure > figure {
+.public-shell .home-figure > figure {
     height: 100%;
-    padding: 0;
-    border: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--color-line);
     border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    background: white;
+    box-shadow: 0 2px 5px rgba(11, 79, 138, 0.08), 0 14px 28px -18px rgba(11, 79, 138, 0.32);
+}
+
+.public-shell .home-figure > figure::before {
+    display: block;
+}
+
+.public-shell .home-figure > figure:hover,
+.public-shell .home-figure > figure:focus-within {
+    border-color: var(--color-sea);
+    box-shadow: 0 4px 9px rgba(11, 79, 138, 0.1), 0 24px 42px -22px rgba(11, 79, 138, 0.5);
+    transform: none;
 }
 
 .home-figure {
@@ -1120,6 +1167,41 @@
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
 }
 
+.public-shell .home-publication-row {
+    position: relative;
+    border: 1px solid var(--color-line);
+    padding: 1.15rem;
+    background: white;
+    box-shadow: 0 2px 5px rgba(11, 79, 138, 0.08), 0 14px 28px -18px rgba(11, 79, 138, 0.32);
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 240ms ease;
+}
+
+.public-shell .home-publication-row::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--color-sea);
+    content: '';
+    transform: scaleY(0.35);
+    transform-origin: center;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+}
+
+.public-shell .home-publication-row:hover,
+.public-shell .home-publication-row:focus-within {
+    border-color: var(--color-sea);
+    box-shadow: 0 4px 9px rgba(11, 79, 138, 0.1), 0 24px 42px -22px rgba(11, 79, 138, 0.5);
+    transform: translateY(-4px);
+}
+
+.public-shell .home-publication-row:hover::before,
+.public-shell .home-publication-row:focus-within::before {
+    background: var(--color-navy);
+    transform: scaleY(1);
+}
+
 .home-publication-row:hover,
 .home-publication-row:focus-within {
     border-top-color: var(--color-sea);
@@ -1149,13 +1231,43 @@
 }
 
 .home-person-card {
+    position: relative;
     width: 15rem;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background: white;
+    box-shadow: 0 2px 5px rgba(11, 79, 138, 0.08), 0 14px 28px -18px rgba(11, 79, 138, 0.32);
+    padding: 0.75rem;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, box-shadow 280ms ease;
+}
+
+.home-person-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-sea), var(--color-sand));
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .home-person-card:hover,
 .home-person-card:focus-within {
+    border-color: var(--color-sea);
+    box-shadow: 0 4px 9px rgba(11, 79, 138, 0.1), 0 24px 42px -22px rgba(11, 79, 138, 0.5);
     transform: translateY(-6px);
+}
+
+.home-person-card:hover::before,
+.home-person-card:focus-within::before {
+    transform: scaleX(1);
+}
+
+.public-shell .home-team__empty {
+    border-left: 3px solid var(--color-sea);
 }
 
 .home-person-card__portrait {

@@ -7,7 +7,7 @@
     $showMedia = $media && $media->isImage() && $media->consent_status->allowsPublicDisplay();
 @endphp
 
-<figure class="card-hover border border-line bg-white p-5 rounded-[4px] space-y-4 group">
+<figure class="public-card group space-y-4 p-5">
     @if ($showMedia)
         <div data-public-media-frame class="public-media-frame overflow-hidden rounded-[4px] border border-line">
             <img

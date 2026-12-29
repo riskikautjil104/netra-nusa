@@ -254,19 +254,22 @@
         </section>
     @endif
 
-    @if ($teamMembers->isNotEmpty())
-        <section data-scroll-reveal data-team-carousel class="public-section home-team bg-paper">
-            <div class="home-shell">
-                <div class="public-section__heading">
-                    <span class="public-section__number">04</span>
-                    <div><p class="public-eyebrow">Orang-orang di balik kerja</p><h2>Tim yang merawat proses.</h2></div>
-                    <div class="flex items-center gap-2 lg:justify-self-end">
+    <section data-scroll-reveal data-team-carousel class="public-section home-team bg-paper">
+        <div class="home-shell">
+            <div class="public-section__heading">
+                <span class="public-section__number">04</span>
+                <div><p class="public-eyebrow">Orang-orang di balik kerja</p><h2>Tim yang merawat proses.</h2></div>
+                <div class="flex items-center gap-2 lg:justify-self-end">
+                    @if ($teamMembers->isNotEmpty())
                         <button type="button" data-team-prev aria-label="Pengurus sebelumnya" class="home-carousel-button">←</button>
                         <button type="button" data-team-next aria-label="Pengurus berikutnya" class="home-carousel-button">→</button>
-                        <a href="{{ route('organization.index') }}" class="public-arrow-link ml-2">Struktur lengkap <span aria-hidden="true">↗</span></a>
-                    </div>
+                    @endif
+                    <a href="{{ route('organization.index') }}" class="public-arrow-link ml-2">Struktur lengkap <span aria-hidden="true">↗</span></a>
                 </div>
-                @if ($currentPeriod)<p class="mt-2 pl-0 text-xs text-muted sm:pl-[4.5rem]">Periode {{ $currentPeriod->name }}</p>@endif
+            </div>
+            @if ($currentPeriod)<p class="mt-2 pl-0 text-xs text-muted sm:pl-[4.5rem]">Periode {{ $currentPeriod->name }}</p>@endif
+
+            @if ($teamMembers->isNotEmpty())
                 <div data-team-track role="region" aria-label="Daftar pengurus lembaga" tabindex="0" class="mt-8 flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3">
                     @foreach ($teamMembers as $member)
                         <article data-scroll-reveal data-team-card class="home-person-card group snap-start shrink-0" style="--reveal-delay: {{ $loop->index * 70 }}ms">
@@ -281,9 +284,16 @@
                         </article>
                     @endforeach
                 </div>
-            </div>
-        </section>
-    @endif
+            @else
+                <div data-scroll-reveal class="home-team__empty public-card mt-8 max-w-[42rem] p-6 sm:p-8">
+                    <p class="public-eyebrow">Pembaruan struktur</p>
+                    <h3 class="mt-2 font-heading text-2xl font-bold text-navy">Data tim sedang disiapkan.</h3>
+                    <p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-muted">Susunan pengurus publik belum tersedia di beranda. Lihat halaman struktur organisasi untuk informasi terbaru.</p>
+                    <a href="{{ route('organization.index') }}" class="public-arrow-link mt-5">Buka struktur organisasi <span aria-hidden="true">↗</span></a>
+                </div>
+            @endif
+        </div>
+    </section>
 
     @if ($partners->isNotEmpty())
         <section data-scroll-reveal class="home-partners border-y border-line bg-white">
