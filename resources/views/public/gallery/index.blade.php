@@ -28,7 +28,8 @@
                             data-gallery-caption="{{ $media->caption }}"
                             data-gallery-credit="{{ $media->credit }}"
                             aria-label="Buka foto {{ $media->alt_text }}"
-                            class="group block w-full cursor-zoom-in text-left aspect-[4/3] overflow-hidden bg-sand/40"
+                            data-public-media-frame
+                            class="public-media-frame group block w-full cursor-zoom-in text-left aspect-[4/3] overflow-hidden bg-sand/40"
                         >
                             <img
                                 src="{{ route('media.show', $media) }}"

@@ -16,7 +16,7 @@
                     <article data-scroll-reveal class="public-card card-hover flex flex-col justify-between gap-4 p-5">
                         <div class="space-y-3">
                             @if ($partner->hasPublicLogo())
-                                <div class="h-16 flex items-center">
+                                <div data-public-media-frame class="public-media-frame public-media-frame--compact flex h-16 items-center">
                                     <img
                                         src="{{ route('media.show', $partner->logo) }}"
                                         alt="Logo {{ $partner->name }}"

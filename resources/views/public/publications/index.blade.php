@@ -42,7 +42,7 @@
                     @endphp
                     <article data-scroll-reveal class="public-card card-hover group overflow-hidden flex flex-col justify-between">
                         <div>
-                            <a href="{{ route('publications.show', $item->slug) }}" class="block aspect-[16/10] w-full border-b border-line bg-sand/40 overflow-hidden">
+                            <a href="{{ route('publications.show', $item->slug) }}" data-public-media-frame class="public-media-frame block aspect-[16/10] w-full border-b border-line bg-sand/40 overflow-hidden">
                                 @if ($showCover)
                                     <img
                                         src="{{ route('media.show', $cover) }}"

@@ -25,15 +25,17 @@
 
             <h1 class="text-3xl font-bold leading-tight text-navy sm:text-4xl">{{ $program->title }}</h1>
             <p class="text-lg leading-relaxed text-muted">{{ $program->summary }}</p>
-        </header>
+            </header>
 
         @if ($showFeatured)
             <figure class="mt-8 max-w-[880px]">
-                <img
-                    src="{{ route('media.show', $featured) }}"
-                    alt="{{ $featured->alt_text }}"
-                    class="w-full max-h-[520px] rounded-[4px] border border-line object-cover"
-                >
+                <div data-public-media-frame class="public-media-frame rounded-[4px] border border-line">
+                    <img
+                        src="{{ route('media.show', $featured) }}"
+                        alt="{{ $featured->alt_text }}"
+                        class="w-full max-h-[520px] object-cover"
+                    >
+                </div>
                 <figcaption class="mt-2 text-sm text-muted">
                     @if ($featured->caption)
                         {{ $featured->caption }} &middot;

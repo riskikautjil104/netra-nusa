@@ -9,7 +9,7 @@
 
 <figure class="card-hover border border-line bg-white p-5 rounded-[4px] space-y-4 group">
     @if ($showMedia)
-        <div class="overflow-hidden rounded-[4px] border border-line">
+        <div data-public-media-frame class="public-media-frame overflow-hidden rounded-[4px] border border-line">
             <img
                 src="{{ route('media.show', $media) }}"
                 alt="{{ $infographic->alt_text }}"

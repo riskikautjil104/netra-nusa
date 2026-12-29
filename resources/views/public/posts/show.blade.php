@@ -72,11 +72,13 @@
 
             @if ($featuredUrl)
                 <figure class="mt-8 max-w-[820px]">
-                    <img
-                        src="{{ $featuredUrl }}"
-                        alt="{{ $featured->alt_text }}"
-                        class="w-full rounded-[4px] border border-line object-cover max-h-[520px]"
-                    >
+                    <div data-public-media-frame class="public-media-frame rounded-[4px] border border-line">
+                        <img
+                            src="{{ $featuredUrl }}"
+                            alt="{{ $featured->alt_text }}"
+                            class="w-full max-h-[520px] object-cover"
+                        >
+                    </div>
                     <figcaption class="mt-2 text-sm text-muted">
                         @if ($featured->caption)
                             {{ $featured->caption }} &middot;

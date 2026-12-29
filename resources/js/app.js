@@ -73,6 +73,7 @@ if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         initScrollReveal();
         initScrollMotion();
+        initPublicMediaLoading();
         initGalleryModal();
         initTeamCarousel();
         initCopyLinks();
@@ -82,6 +83,7 @@ if (document.readyState === 'loading') {
 } else {
     initScrollReveal();
     initScrollMotion();
+    initPublicMediaLoading();
     initGalleryModal();
     initTeamCarousel();
     initCopyLinks();
@@ -131,6 +133,42 @@ function initScrollMotion() {
     });
 
     update();
+}
+
+function initPublicMediaLoading() {
+    if (!document.body.classList.contains('public-shell')) {
+        return;
+    }
+
+    document.querySelectorAll('[data-public-media-frame]').forEach((frame) => {
+        const image = frame.querySelector('img');
+        if (!image) {
+            frame.classList.add('is-loaded');
+            return;
+        }
+
+        frame.classList.add('is-loading');
+        frame.setAttribute('aria-busy', 'true');
+
+        const markLoaded = () => {
+            frame.classList.remove('is-loading', 'is-error');
+            frame.classList.add('is-loaded');
+            frame.setAttribute('aria-busy', 'false');
+        };
+
+        const markFailed = () => {
+            frame.classList.remove('is-loading', 'is-loaded');
+            frame.classList.add('is-error');
+            frame.setAttribute('aria-busy', 'false');
+        };
+
+        image.addEventListener('load', markLoaded, { once: true });
+        image.addEventListener('error', markFailed, { once: true });
+
+        if (image.complete) {
+            image.naturalWidth > 0 ? markLoaded() : markFailed();
+        }
+    });
 }
 
 function initGalleryModal() {

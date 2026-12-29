@@ -157,7 +157,7 @@
                                 <a href="{{ route('posts.index') }}" class="public-arrow-link">Semua warta <span aria-hidden="true">↗</span></a>
                             </div>
                             <article data-scroll-reveal class="home-featured-story group" style="--reveal-delay: 0ms">
-                                <a href="{{ route('posts.show', $featuredPost->slug) }}" class="home-featured-story__media">
+                                <a href="{{ route('posts.show', $featuredPost->slug) }}" data-public-media-frame class="public-media-frame home-featured-story__media">
                                     @if ($showFeaturedMedia)
                                         <img src="{{ route('media.show', $featuredMedia) }}" alt="{{ $featuredMedia->alt_text }}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                                     @else
@@ -270,7 +270,7 @@
                 <div data-team-track role="region" aria-label="Daftar pengurus lembaga" tabindex="0" class="mt-8 flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3">
                     @foreach ($teamMembers as $member)
                         <article data-scroll-reveal data-team-card class="home-person-card group snap-start shrink-0" style="--reveal-delay: {{ $loop->index * 70 }}ms">
-                            <div class="home-person-card__portrait">
+                            <div data-public-media-frame class="public-media-frame home-person-card__portrait">
                                 @if ($member->person->hasPublicPhoto())
                                     <img src="{{ route('media.show', $member->person->photo) }}" alt="Foto {{ $member->person->name }}" loading="lazy" class="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]">
                                 @else
@@ -292,7 +292,11 @@
                 <div class="grid flex-1 gap-3 sm:grid-cols-3 lg:ml-14">
                     @foreach ($partners as $partner)
                         <a data-scroll-reveal href="{{ $partner->website_url ?: route('partners.index') }}" @if ($partner->website_url) target="_blank" rel="noopener noreferrer" @endif class="home-partner-mark group" style="--reveal-delay: {{ $loop->index * 80 }}ms">
-                            @if ($partner->hasPublicLogo())<img src="{{ route('media.show', $partner->logo) }}" alt="Logo {{ $partner->name }}" loading="lazy" class="h-9 w-12 shrink-0 object-contain grayscale transition duration-300 group-hover:grayscale-0">@endif
+                            @if ($partner->hasPublicLogo())
+                                <span data-public-media-frame class="public-media-frame public-media-frame--compact inline-grid h-9 w-12 shrink-0 place-items-center">
+                                    <img src="{{ route('media.show', $partner->logo) }}" alt="Logo {{ $partner->name }}" loading="lazy" class="h-full w-full object-contain grayscale transition duration-300 group-hover:grayscale-0">
+                                </span>
+                            @endif
                             <span>{{ $partner->name }}</span>
                         </a>
                     @endforeach

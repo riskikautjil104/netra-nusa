@@ -61,11 +61,13 @@
 
             @if ($showCover)
                 <figure data-scroll-reveal class="public-card md:col-span-4 overflow-hidden p-3">
-                    <img
-                        src="{{ route('media.show', $cover) }}"
-                        alt="{{ $cover->alt_text }}"
-                        class="w-full rounded-[4px] border border-line object-cover"
-                    >
+                    <div data-public-media-frame class="public-media-frame rounded-[4px] border border-line">
+                        <img
+                            src="{{ route('media.show', $cover) }}"
+                            alt="{{ $cover->alt_text }}"
+                            class="w-full object-cover"
+                        >
+                    </div>
                     <figcaption class="mt-2 text-xs text-muted">Sampul &middot; Kredit: {{ $cover->credit }}</figcaption>
                 </figure>
             @endif
