@@ -1,5 +1,3 @@
-import './rich-text-editor';
-
 document.addEventListener('click', (event) => {
     document.querySelectorAll('details[data-nav-dropdown][open]').forEach((dropdown) => {
         if (!dropdown.contains(event.target)) {

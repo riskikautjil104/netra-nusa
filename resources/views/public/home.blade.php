@@ -3,17 +3,26 @@
     $siteLongName = \App\Models\Setting::getValue('site_long_name', 'Network Ekologi Lautra Nusa');
     $tz = \App\Models\Setting::getValue('timezone', 'Asia/Jayapura');
 
-    $bannerImageUrl = ($banner && $banner->hasPublicImage())
+    $usesCustomBanner = $banner && $banner->hasPublicImage();
+    $bannerImageUrl = $usesCustomBanner
         ? route('media.show', $banner->media)
         : asset('maskot/banner.png');
-    $bannerAlt = ($banner && $banner->hasPublicImage())
+    $bannerWebpUrl = $usesCustomBanner
+        ? null
+        : asset('maskot/banner.webp');
+    $bannerAlt = $usesCustomBanner
         ? $banner->media->alt_text
         : '';
 @endphp
 
 <x-layouts.public>
     <section data-no-reveal class="home-hero home-hero--banner border-b border-line">
-        <img src="{{ $bannerImageUrl }}" alt="{{ $bannerAlt }}" @if ($bannerAlt === '') aria-hidden="true" @endif class="home-hero__background">
+        <picture>
+            @if ($bannerWebpUrl)
+                <source srcset="{{ $bannerWebpUrl }}" type="image/webp">
+            @endif
+            <img src="{{ $bannerImageUrl }}" alt="{{ $bannerAlt }}" @if ($bannerAlt === '') aria-hidden="true" @endif fetchpriority="high" decoding="async" class="home-hero__background">
+        </picture>
         <div class="home-hero__overlay" aria-hidden="true"></div>
 
         <div class="home-shell relative grid min-h-[510px] items-center py-14 sm:min-h-[580px] sm:py-16 lg:min-h-[640px] lg:py-20">
@@ -296,7 +305,13 @@
     <section data-scroll-reveal class="home-cta bg-paper">
         <div class="home-shell grid items-center gap-8 py-14 lg:grid-cols-[0.82fr_1.18fr] lg:py-20">
             <div><p class="public-eyebrow">Sahabat pesisir</p><h2 class="mt-3 max-w-[14ch] font-heading text-4xl font-bold leading-[0.98] tracking-[-0.05em] text-navy sm:text-5xl">Mari bikin kerja ini berarti.</h2><p class="mt-5 max-w-[42ch] leading-relaxed text-muted">Punya pertanyaan, data, cerita lapangan, atau ide kolaborasi? Kami terbuka untuk memulai percakapan.</p><a href="{{ route('contact.create') }}" class="btn-hover mt-7 inline-flex items-center gap-3 bg-teal px-4 py-3 text-sm font-bold text-white hover:bg-navy">Hubungi kami <span aria-hidden="true">↗</span></a></div>
-            <figure><img src="{{ asset('maskot/Lembar Pose Hiu Bintik Ceria.png') }}" alt="Empat pose ilustrasi maskot hiu bintik {{ $siteName }}" loading="lazy" class="w-full border border-line bg-[#f2ede2] object-cover"><figcaption class="mt-2 text-[11px] text-muted">Maskot edukasi {{ $siteName }}: menjaga habitat karang dan mengurangi sampah plastik di laut dangkal.</figcaption></figure>
+            <figure>
+                <picture>
+                    <source srcset="{{ asset('maskot/Lembar Pose Hiu Bintik Ceria.webp') }}" type="image/webp">
+                    <img src="{{ asset('maskot/Lembar Pose Hiu Bintik Ceria.png') }}" alt="Empat pose ilustrasi maskot hiu bintik {{ $siteName }}" loading="lazy" decoding="async" class="w-full border border-line bg-[#f2ede2] object-cover">
+                </picture>
+                <figcaption class="mt-2 text-[11px] text-muted">Maskot edukasi {{ $siteName }}: menjaga habitat karang dan mengurangi sampah plastik di laut dangkal.</figcaption>
+            </figure>
         </div>
     </section>
 </x-layouts.public>

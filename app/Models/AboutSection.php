@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Cache;
+use Throwable;
 
 #[Fillable(['title', 'slug', 'body', 'sort_order', 'is_published'])]
 class AboutSection extends Model
@@ -28,6 +29,14 @@ class AboutSection extends Model
         return $query->where('is_published', true)->orderBy('sort_order')->orderBy('title');
     }
 
+    public const PUBLIC_CACHE_KEY = 'about_sections.public';
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+        static::deleted(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+    }
+
     /**
      * Return published CMS sections, falling back to the supplied institutional content per slug.
      *
@@ -37,11 +46,22 @@ class AboutSection extends Model
     {
         $defaults = DefaultAboutContent::sections();
 
-        if (! Schema::hasTable('about_sections')) {
+        try {
+            /** @var array<int, array<string, mixed>> $rows */
+            $rows = Cache::remember(
+                self::PUBLIC_CACHE_KEY,
+                now()->addHours(6),
+                fn (): array => static::query()
+                    ->published()
+                    ->get(['id', 'title', 'slug', 'body', 'sort_order', 'is_published'])
+                    ->map(fn (self $section): array => $section->getAttributes())
+                    ->all(),
+            );
+            $published = static::hydrate($rows);
+        } catch (Throwable) {
             return $defaults;
         }
 
-        $published = static::query()->published()->get();
         $publishedBySlug = $published->keyBy('slug');
 
         return $defaults

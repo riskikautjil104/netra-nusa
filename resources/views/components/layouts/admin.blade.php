@@ -45,7 +45,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }} — Admin {{ $siteName }}</title>
     <link rel="icon" type="image/jpeg" href="{{ asset('logo/logo.jpeg') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/admin.js'])
 </head>
 <body class="min-h-screen bg-paper text-ink antialiased">
     <div class="min-h-screen lg:flex">

@@ -2,9 +2,7 @@
     $siteName = \App\Models\Setting::getValue('site_name', 'NETRA NUSA');
     $siteLongName = \App\Models\Setting::getValue('site_long_name', 'Network Ekologi Lautra Nusa');
     $contactEmail = \App\Models\Setting::getValue('contact_email');
-    $publishedPages = \Illuminate\Support\Facades\Schema::hasTable('pages')
-        ? \App\Models\Page::query()->visible()->orderBy('title')->get()
-        : collect();
+    $publishedPages = \App\Models\Page::publicPages();
 @endphp
 
 <footer class="public-footer bg-navy text-white">

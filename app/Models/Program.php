@@ -11,7 +11,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Cache;
+use Throwable;
 
 #[Fillable([
     'title',
@@ -45,6 +46,15 @@ class Program extends Model
         return $query->where('is_published', true);
     }
 
+    public const PUBLIC_CACHE_KEY = 'programs.public';
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+        static::deleted(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+        static::restored(fn () => Cache::forget(self::PUBLIC_CACHE_KEY));
+    }
+
     /**
      * Return published CMS programs, falling back to the supplied focus areas per slug.
      *
@@ -54,11 +64,41 @@ class Program extends Model
     {
         $defaults = DefaultProgramContent::programs();
 
-        if (! Schema::hasTable('programs')) {
+        try {
+            /** @var array<int, array<string, mixed>> $rows */
+            $rows = Cache::remember(
+                self::PUBLIC_CACHE_KEY,
+                now()->addHours(6),
+                fn (): array => static::query()
+                    ->visible()
+                    ->with('featuredMedia:id,uuid,disk,path,mime,alt_text,consent_status')
+                    ->get()
+                    ->map(function (self $program): array {
+                        $data = $program->getAttributes();
+                        $data['_featured_media'] = $program->featuredMedia?->getAttributes();
+
+                        return $data;
+                    })
+                    ->all(),
+            );
+
+            $published = collect($rows)->map(function (array $row): self {
+                $mediaRow = $row['_featured_media'] ?? null;
+                unset($row['_featured_media']);
+
+                $program = static::hydrate([$row])->first();
+                if (is_array($mediaRow)) {
+                    $program->setRelation('featuredMedia', MediaAsset::hydrate([$mediaRow])->first());
+                } else {
+                    $program->setRelation('featuredMedia', null);
+                }
+
+                return $program;
+            });
+        } catch (Throwable) {
             return $defaults;
         }
 
-        $published = static::query()->visible()->with('featuredMedia')->get();
         $publishedBySlug = $published->keyBy('slug');
 
         return $defaults

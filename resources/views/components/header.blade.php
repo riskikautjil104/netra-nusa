@@ -1,9 +1,7 @@
 @php
     $siteName = \App\Models\Setting::getValue('site_name', 'NETRA NUSA');
     $aboutSections = \App\Models\AboutSection::publicSections();
-    $publishedPages = \Illuminate\Support\Facades\Schema::hasTable('pages')
-        ? \App\Models\Page::query()->visible()->orderBy('title')->get()
-        : collect();
+    $publishedPages = \App\Models\Page::publicPages();
     $isAboutActive = request()->routeIs('about.*', 'organization.*', 'partners.*', 'pages.*', 'faq.*');
     $isKnowledgeActive = request()->routeIs('infographics.*', 'publications.*', 'gallery.*');
 @endphp

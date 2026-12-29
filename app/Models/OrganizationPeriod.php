@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\Schema;
+use Throwable;
 
 #[Fillable(['name', 'slug', 'starts_on', 'ends_on', 'is_current', 'is_published'])]
 class OrganizationPeriod extends Model
@@ -40,14 +40,14 @@ class OrganizationPeriod extends Model
      */
     public static function publicData(?string $requestedSlug = null): array
     {
-        if (! Schema::hasTable('organization_periods')) {
+        try {
+            $periods = static::query()
+                ->published()
+                ->orderByDesc('starts_on')
+                ->get();
+        } catch (Throwable) {
             return DefaultOrganizationContent::data();
         }
-
-        $periods = static::query()
-            ->published()
-            ->orderByDesc('starts_on')
-            ->get();
 
         if ($periods->isEmpty()) {
             return DefaultOrganizationContent::data();

@@ -36,11 +36,15 @@
 
             <div class="relative z-10 space-y-6 my-auto py-10">
                 <div class="overflow-hidden rounded-[6px] border border-white/15 bg-white/5">
-                    <img
-                        src="{{ asset('maskot/banner.png') }}"
-                        alt="Ilustrasi ekosistem pesisir {{ $siteName }}"
-                        class="h-52 w-full object-cover object-center"
-                    >
+                    <picture>
+                        <source srcset="{{ asset('maskot/banner.webp') }}" type="image/webp">
+                        <img
+                            src="{{ asset('maskot/banner.png') }}"
+                            alt="Ilustrasi ekosistem pesisir {{ $siteName }}"
+                            decoding="async"
+                            class="h-52 w-full object-cover object-center"
+                        >
+                    </picture>
                 </div>
                 <div class="space-y-2">
                     <p class="text-xs font-bold uppercase tracking-wider text-sand">Portal Pengelola Konten</p>
